@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Home Security Guide — Part 1: The Security Walk</title>
 <meta property="og:title" content="Home Security Guide — Part 1: The Security Walk">
-<meta name="description" content="Part 1 of 5: find which network doors (ports) are open on your Windows 11 PC, which program opened them, and which side of the house they face. Look only, change nothing.">
-<meta property="og:description" content="Part 1 of 5: find which network doors (ports) are open on your Windows 11 PC, which program opened them, and which side of the house they face. Look only, change nothing.">
+<meta name="description" content="Part 1 of 5: find which network doors (ports) are open on your Windows 11 PC, which program opened them, and who can try the lock and enter. Look only, change nothing.">
+<meta property="og:description" content="Part 1 of 5: find which network doors (ports) are open on your Windows 11 PC, which program opened them, and who can try the lock and enter. Look only, change nothing.">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/guide.css">
@@ -58,7 +58,7 @@
       </ul>
     </div>
     <h2>Today's goal</h2>
-    <p>Make a list of the open doors, who opened each one, and which side of the house it faces. In Part 2, you'll use that list to decide which doors to lock.</p>
+    <p>Make a list of the open doors, who opened each one, and who can try the lock and enter. In Part 2, you'll use that list to decide which doors to lock.</p>
     <div class="walkthrough" hidden>
       <h2>Watch the walk-through</h2>
       <div class="video-frame"></div>
@@ -124,10 +124,10 @@
     <div class="code" data-label="PowerShell"><pre>netstat -ano | findstr LISTENING</pre></div>
   </section>
 
-  <!-- 6 Which side -->
-  <section class="book-page" aria-label="Step 4: Which side of the house">
-    <h1>Step 4: Which Side of the House?</h1>
-    <p>Look at the <strong>Local Address</strong> column. The part before the colon shows which side of the house the door faces. The number after the colon is the door number.</p>
+  <!-- 6 Who can try the lock -->
+  <section class="book-page" aria-label="Step 4: Who can try the lock">
+    <h1>Step 4: Who Can Try the Lock?</h1>
+    <p>Look at the <strong>Local Address</strong> column. The part before the colon shows who can reach the door — who can walk up and try the lock. The number after the colon is the door number.</p>
     <div class="code" data-label="Example only — your numbers will differ"><pre>  Proto  Local Address        Foreign Address      State        PID
   TCP    0.0.0.0:135          0.0.0.0:0            LISTENING    1052
   TCP    0.0.0.0:445          0.0.0.0:0            LISTENING    4
@@ -211,8 +211,8 @@
     </ol>
     <h3>A simple notes template</h3>
     <div class="code" data-label="Copy into Notepad"><pre>Security Walk - date: __________
-Door | Local Address | Program | Side of house | Part that handles it
-445  | 0.0.0.0       | System  | every side    | Part 2
+Door | Local Address | Program | Who can try it | Part that handles it
+445  | 0.0.0.0       | System  | anyone        | Part 2
 </pre></div>
     <div class="ok"><strong>Good habit:</strong> keep this first file. In Part 5, your regular patrol will save dated logbooks you can compare with it.</div>
   </section>
@@ -264,7 +264,7 @@ Door | Local Address | Program | Side of house | Part that handles it
     <ul class="checklist" style="margin-left:0">
       <li><span aria-hidden="true">✓</span><span>Opened a standard Terminal (the visitor pass)</span></li>
       <li><span aria-hidden="true">✓</span><span>Listed open doors with <code class="inline">netstat -ano</code></span></li>
-      <li><span aria-hidden="true">✓</span><span>Checked which side of the house each door faces</span></li>
+      <li><span aria-hidden="true">✓</span><span>Read each opening's address to see who can try the lock</span></li>
       <li><span aria-hidden="true">✓</span><span>Matched doors to program names</span></li>
       <li><span aria-hidden="true">✓</span><span>Saved notes and closed the gate with <code class="inline">exit</code></span></li>
     </ul>
@@ -274,7 +274,7 @@ Door | Local Address | Program | Side of house | Part that handles it
       <ul class="do-list">
         <li><label><input type="checkbox"> Opened a standard Terminal (the visitor pass)</label></li>
         <li><label><input type="checkbox"> Listed open doors with <code class="inline">netstat -ano</code></label></li>
-        <li><label><input type="checkbox"> Checked who can try the lock on each door</label></li>
+        <li><label><input type="checkbox"> Checked who can try the lock and enter</label></li>
         <li><label><input type="checkbox"> Matched doors to program names</label></li>
         <li><label><input type="checkbox"> Saved notes and closed the gate with <code class="inline">exit</code></label></li>
       </ul>

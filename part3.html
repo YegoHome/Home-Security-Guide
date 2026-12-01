@@ -118,7 +118,7 @@ Get-VMNetworkAdapter -VMName * | Format-Table VMName, SwitchName, IPAddresses -A
     <p>Check the guest room's own locks (Ubuntu's built-in firewall, ufw):</p>
     <div class="code" data-label="Ubuntu terminal"><pre>sudo ufw status verbose</pre></div>
     <div class="note">If ufw says <strong>inactive</strong>, the guest room has no locks of its own. Ubuntu's ufw documentation explains how to turn it on. Before you do, allow any door you still need, such as SSH if you connect that way.</div>
-    <div class="ok"><strong>Same rule in every room:</strong> a door bound to <code class="inline">127.0.0.1</code> is an inside door. A door on <code class="inline">0.0.0.0</code> or <code class="inline">[::]</code> (shown as <code class="inline">*</code> in ss) faces every side of the guest room.</div>
+    <div class="ok"><strong>Same rule in every room:</strong> a door bound to <code class="inline">127.0.0.1</code> is an inside door. A door on <code class="inline">0.0.0.0</code> or <code class="inline">[::]</code> (shown as <code class="inline">*</code> in ss) is a door on every side of the guest room — anyone who can reach it can try the lock.</div>
   </section>
 
   <!-- 6 Find hallways -->
