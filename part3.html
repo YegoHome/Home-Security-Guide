@@ -44,22 +44,33 @@
       <p class="path-badge">No virtual machines? You can skip ahead to <a href="part4.html">Part 4</a>.</p>
       <button class="btn" type="button" data-action="next">Visit the guest rooms →</button>
       <p class="fine-print">If a change in this part breaks something, the <a href="part2.html">recovery ladder in Part 2</a> tells you which rung to use, in order.</p>
-      <p class="disclaimer-note">This is an experimental learning guide. If you apply any step, you do so at your own risk. Please read the <a href="disclaimer.html">Disclaimer</a> first.</p>
+      <p class="disclaimer-note">Your Home Security Guide is experimental. If you apply any step, you do so at your own risk. Please read the <a href="disclaimer.html">Disclaimer</a> first.</p>
     </div>
   </section>
 
   <!-- 2 Metaphor -->
   <section class="book-page" aria-label="How guest rooms work">
     <h1>How Guest Rooms Work</h1>
-    <div class="metaphor">
-      <span class="tag">From a home security point of view</span>
-      <ul style="margin-bottom:0">
-        <li>A <strong>guest room</strong> (virtual machine) is a separate computer running inside yours. It has <strong>its own doors and its own locks</strong>.</li>
-        <li>The locks from Part 2 protect <strong>your</strong> doors. They don't lock the guest room's doors. Each guest room needs its own walk and its own locks.</li>
-        <li>A <strong>hallway</strong> (port forwarding rule) leads visitors from one of your outside doors straight to a guest room door. Every hallway stays open until you remove it.</li>
-        <li>The <strong>sealed wing</strong> is a virtual network only your guest rooms share. It's the safest place for testing (Part 5).</li>
-      </ul>
+        <div class="term-strip">
+      <span class="tag">New terms in this part</span>
+      <div class="term-row">
+        <div class="term-card term-name">Guest room</div><span class="term-arrow" aria-hidden="true">→</span>
+        <div class="term-card term-mean">A separate computer (virtual machine) running inside yours, with its own doors and locks.</div><span class="term-arrow" aria-hidden="true">→</span>
+        <div class="term-card term-do">Walk and lock it from the inside</div>
+      </div>
+      <div class="term-row">
+        <div class="term-card term-name">Hallway</div><span class="term-arrow" aria-hidden="true">→</span>
+        <div class="term-card term-mean">A forwarded port leading visitors from an outside door straight to a guest room.</div><span class="term-arrow" aria-hidden="true">→</span>
+        <div class="term-card term-do">Log it; remove the ones you don’t use</div>
+      </div>
+      <div class="term-row">
+        <div class="term-card term-name">Sealed wing</div><span class="term-arrow" aria-hidden="true">→</span>
+        <div class="term-card term-mean">A virtual network only your guest rooms share.</div><span class="term-arrow" aria-hidden="true">→</span>
+        <div class="term-card term-do">The safest place for testing (Part 5)</div>
+      </div>
+      <p class="term-poster">The same picture, drawn on one page: the <a href="assets/Think-in-Home-Security-Poster.jpg" target="_blank" rel="noopener">Think in Home Security poster</a> — see the network strip.</p>
     </div>
+    <div class="ok"><strong>The key insight, before you start:</strong> walking inside a guest room changes nothing at first &mdash; we look before we touch, and every change inside has its own undo.</div>
     <h2>What we'll do</h2>
     <ol>
       <li>Find out which guest-room program you use.</li>
@@ -236,7 +247,7 @@ Get-NetNatStaticMapping |
   </section>
 
 </main>
-<footer class="site-footer">Experimental learning guide · Use at your own risk · <a href="disclaimer.html">Disclaimer</a></footer>
+<footer class="site-footer">Your Home Security Guide · Use at your own risk · <a href="disclaimer.html">Disclaimer</a> · &copy; 2026 <a href="LICENSE">Ursula Leverette</a> · CC BY 4.0</footer>
 <script src="assets/site-config.js"></script>
 <script src="assets/guide.js"></script>
 </body>

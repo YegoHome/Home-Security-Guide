@@ -43,21 +43,33 @@
       <div class="note"><strong>The words this part lives on:</strong> a <strong>patrol</strong> is the same walk you took in Part 1, repeated on a schedule, and a <strong>logbook</strong> is the dated record of every door you found. Comparing two logbooks is how you spot what changed.</div>
       <button class="btn" type="button" data-action="next">Set up the patrol →</button>
       <p class="fine-print">If a change in this part breaks something, the <a href="part2.html">recovery ladder in Part 2</a> tells you which rung to use, in order.</p>
-      <p class="disclaimer-note">This is an experimental learning guide. If you apply any step, you do so at your own risk. Please read the <a href="disclaimer.html">Disclaimer</a> first.</p>
+      <p class="disclaimer-note">Your Home Security Guide is experimental. If you apply any step, you do so at your own risk. Please read the <a href="disclaimer.html">Disclaimer</a> first.</p>
     </div>
   </section>
 
   <!-- 2 Metaphor -->
   <section class="book-page" aria-label="How the patrol works">
     <h1>How the Patrol Works</h1>
-    <div class="metaphor">
-      <span class="tag">From a home security point of view</span>
-      <ul style="margin-bottom:0">
-        <li>The <strong>patrol</strong> is a regular walk through your home with a flashlight. It only looks and changes nothing.</li>
-        <li>The <strong>logbook</strong> is a dated text file the patrol writes, so you can compare this month with last month.</li>
-        <li>A <strong>temporary test door</strong> is a short-lived opening for testing. It's always named "TEMP - ", used only in the sealed wing or on your home network, and removed the same day.</li>
-      </ul>
+        <div class="term-strip">
+      <span class="tag">New terms in this part</span>
+      <div class="term-row">
+        <div class="term-card term-name">Patrol</div><span class="term-arrow" aria-hidden="true">→</span>
+        <div class="term-card term-mean">A regular walk through your home with a flashlight. It only looks and changes nothing.</div><span class="term-arrow" aria-hidden="true">→</span>
+        <div class="term-card term-do">Schedule it every four weeks</div>
+      </div>
+      <div class="term-row">
+        <div class="term-card term-name">Logbook</div><span class="term-arrow" aria-hidden="true">→</span>
+        <div class="term-card term-mean">The dated text file the patrol writes.</div><span class="term-arrow" aria-hidden="true">→</span>
+        <div class="term-card term-do">Compare this month with last month</div>
+      </div>
+      <div class="term-row">
+        <div class="term-card term-name">Temporary test door</div><span class="term-arrow" aria-hidden="true">→</span>
+        <div class="term-card term-mean">A short-lived opening for testing, always named “TEMP -”.</div><span class="term-arrow" aria-hidden="true">→</span>
+        <div class="term-card term-do">Remove it the same day</div>
+      </div>
+      <p class="term-poster">The same picture, drawn on one page: the <a href="assets/Think-in-Home-Security-Poster.jpg" target="_blank" rel="noopener">Think in Home Security poster</a> — see the patrol motto at the top.</p>
     </div>
+    <div class="ok"><strong>The key insight, before you start:</strong> the patrol only looks and writes one text file &mdash; it never changes a door on its own. You stay the one who decides.</div>
     <h2>What we'll set up</h2>
     <ol>
       <li>A read-only patrol script that writes a logbook</li>
@@ -298,7 +310,7 @@ Compare-Object (Get-Content $logs[0].FullName) (Get-Content $logs[1].FullName)</
   </section>
 
 </main>
-<footer class="site-footer">Experimental learning guide · Use at your own risk · <a href="disclaimer.html">Disclaimer</a></footer>
+<footer class="site-footer">Your Home Security Guide · Use at your own risk · <a href="disclaimer.html">Disclaimer</a> · &copy; 2026 <a href="LICENSE">Ursula Leverette</a> · CC BY 4.0</footer>
 <script src="assets/site-config.js"></script>
 <script src="assets/guide.js"></script>
 </body>

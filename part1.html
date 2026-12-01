@@ -43,7 +43,7 @@
       <div class="meta-row"><span>About 15 minutes</span><span>No administrator rights needed</span></div>
       <div class="note"><strong>The three words from the primer:</strong> a <strong>program</strong> opens a numbered <strong>door</strong> (port) so other devices can talk to it, and the <strong>PID</strong> is its badge number while it runs. Need a refresher? <a href="part0.html">Revisit Part 0</a>.</div>
       <button class="btn" type="button" data-action="next">Start the walk →</button>
-      <p class="disclaimer-note">This is an experimental learning guide. If you apply any step, you do so at your own risk. Please read the <a href="disclaimer.html">Disclaimer</a> first.</p>
+      <p class="disclaimer-note">Your Home Security Guide is experimental. If you apply any step, you do so at your own risk. Please read the <a href="disclaimer.html">Disclaimer</a> first.</p>
     </div>
   </section>
 
@@ -51,13 +51,24 @@
   <section class="book-page" aria-label="How the house works">
     <h1>How Your Digital Home Works</h1>
     <p>Programs on your computer open numbered <strong>doors</strong> (called <em>ports</em>) so other devices can talk to them. Door 445, for example, is used for Windows file sharing.</p>
-    <div class="metaphor">
-      <span class="tag">From a home security point of view</span>
-      <ul style="margin-bottom:0">
-        <li>An <strong>open door</strong> (LISTENING) is open and waiting. Anyone who can reach it can walk up and try to come in. Nobody needs to knock.</li>
-        <li>An <strong>inside door</strong> only connects rooms inside your home. Other devices can't reach it.</li>
-        <li>A <strong>door on every side</strong> opens onto every network your computer is on — anyone who can reach it can walk up and <strong>try the lock</strong>. Only your locks decide who gets in.</li>
-      </ul>
+        <div class="term-strip">
+      <span class="tag">New terms in this part</span>
+      <div class="term-row">
+        <div class="term-card term-name">Open door</div><span class="term-arrow" aria-hidden="true">→</span>
+        <div class="term-card term-mean">Open and waiting (LISTENING). Anyone who can reach it can walk up and try to come in.</div><span class="term-arrow" aria-hidden="true">→</span>
+        <div class="term-card term-do">Find every one on your walk in this part</div>
+      </div>
+      <div class="term-row">
+        <div class="term-card term-name">Inside door</div><span class="term-arrow" aria-hidden="true">→</span>
+        <div class="term-card term-mean">Connects rooms inside your home only. Other devices can’t reach it.</div><span class="term-arrow" aria-hidden="true">→</span>
+        <div class="term-card term-do">Note it and leave it alone</div>
+      </div>
+      <div class="term-row">
+        <div class="term-card term-name">Door on every side</div><span class="term-arrow" aria-hidden="true">→</span>
+        <div class="term-card term-mean">Opens onto every network your computer is on. Anyone who can reach it can try the lock.</div><span class="term-arrow" aria-hidden="true">→</span>
+        <div class="term-card term-do">Decide in Part 2 whether it needs a lock</div>
+      </div>
+      <p class="term-poster">The same picture, drawn on one page: the <a href="assets/Think-in-Home-Security-Poster.jpg" target="_blank" rel="noopener">Think in Home Security poster</a> — see the “One Door, One Question” flowchart.</p>
     </div>
     <h2>Today's goal</h2>
     <p>Make a list of the open doors, who opened each one, and who can try the lock and enter. For each door you find, you'll <strong>name it</strong> (which program lives here), <strong>justify it</strong> (does it need to be reachable?), and prepare to <strong>secure it</strong> in Part 2.</p>
@@ -199,6 +210,7 @@
       </table>
     </div>
     <div class="note">Doors 135, 139 and 445 are often targeted by attackers <strong>when other devices can reach them</strong>. Seeing them here doesn't mean anything is wrong. It means they're worth a lock (Part 2).</div>
+    <p class="fine-print">What each door number is for: <a href="https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/service-overview-and-network-port-requirements" target="_blank" rel="noopener">Microsoft's Service overview and network port requirements</a> documents doors 135, 139, 445, 3389, 5985 and 5986; the firmware doors (623, 664, 16992&ndash;16995) are explained with Intel's documentation in Part 2.</p>
   </section>
 
   <!-- 9 Notes -->
@@ -288,6 +300,7 @@ Door | Local Address | Program (name it) | Who can try it | Why is it open? (jus
       <li>Microsoft Learn, netstat: <a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netstat" target="_blank" rel="noopener">https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netstat</a></li>
       <li>Microsoft Learn, Get-NetTCPConnection: <a href="https://learn.microsoft.com/en-us/powershell/module/nettcpip/get-nettcpconnection" target="_blank" rel="noopener">https://learn.microsoft.com/en-us/powershell/module/nettcpip/get-nettcpconnection</a></li>
       <li>Microsoft Learn, Get-NetUDPEndpoint: <a href="https://learn.microsoft.com/en-us/powershell/module/nettcpip/get-netudpendpoint" target="_blank" rel="noopener">https://learn.microsoft.com/en-us/powershell/module/nettcpip/get-netudpendpoint</a></li>
+        <li>Microsoft Learn, Service overview and network port requirements: <a href="https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/service-overview-and-network-port-requirements" target="_blank" rel="noopener">https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/service-overview-and-network-port-requirements</a></li>
     </ul>
   </section>
 
@@ -300,7 +313,7 @@ Door | Local Address | Program (name it) | Who can try it | Why is it open? (jus
   </section>
 
 </main>
-<footer class="site-footer">Experimental learning guide · Use at your own risk · <a href="disclaimer.html">Disclaimer</a></footer>
+<footer class="site-footer">Your Home Security Guide · Use at your own risk · <a href="disclaimer.html">Disclaimer</a> · &copy; 2026 <a href="LICENSE">Ursula Leverette</a> · CC BY 4.0</footer>
 <script src="assets/site-config.js"></script>
 <script src="assets/guide.js"></script>
 </body>

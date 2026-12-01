@@ -43,22 +43,33 @@
       <div class="note"><strong>The words this part lives on:</strong> a <strong>talking door</strong> carries a conversation between your PC and another device, and a <strong>sealed envelope</strong> (TLS) means nobody between them can read what's inside. Most steps here only read &mdash; nothing is sealed until you choose to.</div>
       <button class="btn" type="button" data-action="next">Start this section →</button>
       <p class="fine-print">If a change in this part breaks something, the <a href="part2.html">recovery ladder in Part 2</a> tells you which rung to use, in order.</p>
-      <p class="disclaimer-note">This is an experimental learning guide. If you apply any step, you do so at your own risk. Please read the <a href="disclaimer.html">Disclaimer</a> first.</p>
+      <p class="disclaimer-note">Your Home Security Guide is experimental. If you apply any step, you do so at your own risk. Please read the <a href="disclaimer.html">Disclaimer</a> first.</p>
     </div>
   </section>
 
   <!-- 2 Metaphor -->
   <section class="book-page" aria-label="How sealed envelopes work">
     <h1>Locks and Envelopes</h1>
-    <div class="metaphor">
-      <span class="tag">From a home security point of view</span>
-      <ul style="margin-bottom:0">
-        <li>A <strong>lock</strong> (Parts 2 and 3) decides <strong>who</strong> can reach a door.</li>
-        <li>A <strong>postcard</strong> (unencrypted traffic) can be read by anyone it passes on the way.</li>
-        <li>A <strong>sealed envelope</strong> (TLS encryption) keeps the message private and shows if anyone tampered with it.</li>
-        <li>An <strong>ID badge</strong> (certificate) proves the computer answering really is the one you meant to reach.</li>
-      </ul>
+        <div class="term-strip">
+      <span class="tag">New terms in this part</span>
+      <div class="term-row">
+        <div class="term-card term-name">Postcard</div><span class="term-arrow" aria-hidden="true">→</span>
+        <div class="term-card term-mean">Unencrypted traffic. Anyone it passes on the way can read it.</div><span class="term-arrow" aria-hidden="true">→</span>
+        <div class="term-card term-do">Spot which talking doors send postcards</div>
+      </div>
+      <div class="term-row">
+        <div class="term-card term-name">Sealed envelope</div><span class="term-arrow" aria-hidden="true">→</span>
+        <div class="term-card term-mean">TLS encryption keeps the message private and shows if anyone tampered with it.</div><span class="term-arrow" aria-hidden="true">→</span>
+        <div class="term-card term-do">Seal the doors that must keep talking</div>
+      </div>
+      <div class="term-row">
+        <div class="term-card term-name">ID badge</div><span class="term-arrow" aria-hidden="true">→</span>
+        <div class="term-card term-mean">A certificate proves the computer answering is really the one you meant to reach.</div><span class="term-arrow" aria-hidden="true">→</span>
+        <div class="term-card term-do">Check it before trusting a door</div>
+      </div>
+      <p class="term-poster">The same picture, drawn on one page: the <a href="assets/Think-in-Home-Security-Poster.jpg" target="_blank" rel="noopener">Think in Home Security poster</a> — see the postcard and envelope cards.</p>
     </div>
+    <div class="ok"><strong>The key insight, before you start:</strong> these checks only read &mdash; nothing is sealed, switched, or closed until you choose to, and every change shows its undo first.</div>
     <p>You need both. A locked door with a household key still lets your home devices in, and what they say should be sealed.</p>
     <h2>What we'll check</h2>
     <ol>
@@ -251,7 +262,7 @@ $ssl.Dispose(); $tcp.Dispose()</pre></div>
   </section>
 
 </main>
-<footer class="site-footer">Experimental learning guide · Use at your own risk · <a href="disclaimer.html">Disclaimer</a></footer>
+<footer class="site-footer">Your Home Security Guide · Use at your own risk · <a href="disclaimer.html">Disclaimer</a> · &copy; 2026 <a href="LICENSE">Ursula Leverette</a> · CC BY 4.0</footer>
 <script src="assets/site-config.js"></script>
 <script src="assets/guide.js"></script>
 </body>
