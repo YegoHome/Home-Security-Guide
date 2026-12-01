@@ -5,11 +5,13 @@
   /* ---------- The Key Ring: one shared glossary for all five parts ---------- */
   var KEY_RING = [
     ['Your home', 'Your Windows 11 computer.'],
+    ['Front gate (home router)', 'The box that connects your home network to the internet. It keeps strangers on the street out, unless a hallway leads them in.'],
+    ['Street (the internet)', 'Everything outside your home network. Visitors from the street should only reach the doors you choose.'],
     ['Door (port)', 'A numbered entrance on your computer, such as door 445. Programs use doors to accept connections.'],
     ['Open door (LISTENING)', 'A door that is open and waiting. Anyone who can reach it can walk up and try to come in.'],
     ['Mail slot (UDP endpoint)', 'A different kind of opening that accepts messages without a conversation first. UDP slots never show the word LISTENING.'],
     ['Inside door (127.0.0.1 or ::1)', 'A door that only connects rooms inside your own home. Other devices cannot reach it.'],
-    ['Door on every side (0.0.0.0 or ::)', 'The program accepts visitors from every network your computer is connected to. Only your locks decide who gets through.'],
+    ['Door on every side (0.0.0.0 or ::)', 'The door opens onto every side, street included: anyone who can reach your computer can walk up and try the lock. Your locks decide who gets in.'],
     ['Lock (firewall block rule)', 'A rule you add in Windows Defender Firewall that stops visitors from other devices reaching a door. We name every lock starting with "Lock - ".'],
     ['Household key (Local subnet scope)', 'An exception that lets only devices on your own home network through a door, while strangers stay out.'],
     ['House type (network profile)', 'How Windows treats the network you are on: Public (hidden from other devices) or Private (discoverable, used for file and printer sharing).'],
@@ -19,6 +21,8 @@
     ['Closing the gate', 'Typing exit to close any PowerShell or Terminal window when you finish.'],
     ['Guest room (virtual machine)', 'A separate computer running inside your computer, such as a Hyper-V or VirtualBox virtual machine. It has its own doors and needs its own locks.'],
     ['Hallway (port forwarding rule)', 'A path that leads visitors from one of your outside doors straight to a guest room door. Every hallway is an open path until you remove it.'],
+    ['Stranger in a uniform (phishing)', 'Someone friendly, urgent, and official-looking whose real job is to trick you into opening a door or handing over your keys. Verify before you open anything.'],
+    ['Jewelry drawer (your data)', 'What an intruder is after: your photos, documents, and saved passwords. The reason the walk matters.'],
     ['Sealed wing (private network segment)', 'A virtual network that only your guest rooms share (Hyper-V Private switch or VirtualBox Internal Network). The safest place for testing.'],
     ['Firmware door', 'A door handled by your computer\u2019s built-in hardware management (Intel AMT) before Windows sees the visitor. Windows locks may not cover it.'],
     ['Sealed envelope (TLS encryption)', 'Protects what is said through an open door so nobody in between can read or change it.'],
@@ -41,7 +45,7 @@
   function carryPath(p) {
     $all('a[href]').forEach(function (a) {
       var h = a.getAttribute('href');
-      if (!/^(index|part[1-5])\.html/.test(h)) return;
+      if (!/^(index|part[1-5]|disclaimer)\.html/.test(h)) return;
       var parts = h.split('#'); var base = parts[0].replace(/[?&]path=[AB]/, '');
       a.setAttribute('href', base + (base.indexOf('?') < 0 ? '?' : '&') + 'path=' + p + (parts[1] ? '#' + parts[1] : ''));
     });
@@ -77,6 +81,70 @@
 
   /* ---------- Optional services (set in assets/site-config.js) ---------- */
   var CFG = window.SITE_CONFIG || {};
+  /* ---------- Walk-through video (optional, set in site-config.js) ---------- */
+  function buildVideo() {
+    var box = $('.walkthrough'); if (!box) return;
+    var v = CFG.video || {};
+    var slot = $('.video-frame', box), el;
+    if (/^[A-Za-z0-9_-]{11}$/.test(v.youtubeId || '')) {
+      el = document.createElement('iframe');
+      el.src = 'https://www.youtube-nocookie.com/embed/' + v.youtubeId + '?rel=0';
+      el.title = 'Walk-through video: a model home network in Cisco Packet Tracer';
+      el.setAttribute('loading', 'lazy');
+      el.setAttribute('allow', 'encrypted-media; picture-in-picture; fullscreen');
+      el.setAttribute('allowfullscreen', '');
+      el.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+    } else if (/^[A-Za-z0-9_\/-]+\.mp4$/.test(v.file || '') && v.file.indexOf('..') < 0 && v.file.charAt(0) !== '/') {
+      el = document.createElement('video');
+      el.src = v.file; el.controls = true; el.preload = 'none';
+      el.setAttribute('aria-label', 'Walk-through video: a model home network in Cisco Packet Tracer');
+      if (/^[A-Za-z0-9_\/-]+\.vtt$/.test(v.captions || '') && v.captions.indexOf('..') < 0) {
+        var t = document.createElement('track'); t.kind = 'captions'; t.srclang = 'en'; t.label = 'English'; t.src = v.captions; t.default = true;
+        el.appendChild(t);
+      }
+    } else { box.parentNode.removeChild(box); return; }
+    slot.appendChild(el); box.hidden = false;
+  }
+
+  /* ---------- My progress: checkboxes + notes, saved in this browser ---------- */
+  /* Persistent store when the browser allows it (GitHub Pages), in-memory
+     fallback when it does not (sandboxed previews). Nothing ever leaves the PC. */
+  var progressStore = (function () {
+    try {
+      var s = window.localStorage;
+      s.setItem('hsg-store-test', '1');
+      s.removeItem('hsg-store-test');
+      return s;
+    } catch (e) {
+      var mem = {};
+      return {
+        getItem: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; },
+        setItem: function (k, v) { mem[k] = String(v); }
+      };
+    }
+  })();
+
+  function initCheckoff() {
+    $all('.checkoff').forEach(function (box) {
+      var part = box.getAttribute('data-part');
+      var prefix = 'hsg-progress-p' + part;
+      box.querySelectorAll('input[type=checkbox]').forEach(function (cb, i) {
+        var key = prefix + '-item' + i;
+        cb.checked = progressStore.getItem(key) === '1';
+        cb.addEventListener('change', function () {
+          progressStore.setItem(key, cb.checked ? '1' : '0');
+        });
+      });
+      var ta = box.querySelector('textarea');
+      if (ta) {
+        ta.value = progressStore.getItem(prefix + '-notes') || '';
+        ta.addEventListener('input', function () {
+          progressStore.setItem(prefix + '-notes', ta.value);
+        });
+      }
+    });
+  }
+
   function giscusReady() {
     var g = CFG.giscus || {};
     return !!(g.repo && g.repoId && g.category && g.categoryId);
@@ -176,7 +244,8 @@
       }
       var num = document.createElement('p'); num.className = 'page-number';
       var cur = document.querySelector('.part-dots a[aria-current="page"]');
-      num.textContent = (cur ? 'Part ' + cur.textContent.trim() : 'Welcome') + ' \u00b7 Page ' + (idx + 1) + ' of ' + total;
+      var label = book.getAttribute('data-label') || (cur ? 'Part ' + cur.textContent.trim() : 'Welcome');
+      num.textContent = total > 1 ? label + ' \u00b7 Page ' + (idx + 1) + ' of ' + total : label;
       p.appendChild(num);
     });
 
@@ -315,7 +384,7 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
-    prepComments(); loadCounter();
+    prepComments(); loadCounter(); buildVideo(); initCheckoff();
     buildCode(); buildKeyRing(); buildChooser(); buildChecklists(); buildLog(); buildPages();
     if (state.path) carryPath(state.path);
   });

@@ -22,7 +22,8 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). The original is changed only by the main
 
 ## Comments and visit counting (optional)
 
-Both features are off until you fill in `assets/site-config.js`, the only file you need to edit.
+These features are off until you fill in `assets/site-config.js`, the only file you need to edit.
 
 - **Comments (giscus):** copy `data-repo`, `data-repo-id`, `data-category` and `data-category-id` from https://giscus.app into the `giscus` section. A "Questions and Comments" page then appears at the end of each part. If any value is empty, that page stays hidden.
 - **Visit counting (GoatCounter):** put your GoatCounter code (the part before `.goatcounter.com`) into `goatcounter.code`. The guide counts one view per part file and sends a `finished-part-N` event when a reader reaches the last lesson page of a part.
+- **Walk-through video (optional):** on Part 1, page 2, a "Watch the walk-through" section appears only after you fill in `video.youtubeId` (the 11 characters after `v=` in a YouTube link) or `video.file` (an `.mp4` stored in this repository, with optional `video.captions` pointing to a `.vtt` file). YouTube videos play from `youtube-nocookie.com`.

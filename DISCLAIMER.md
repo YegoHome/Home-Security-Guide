@@ -24,7 +24,7 @@ To the fullest extent permitted by applicable law, the creator, contributors, af
 
 ## Third-party content
 
-This guide links to and refers to third-party websites, tools and services, including GitHub, giscus and GoatCounter. The creator does not control and is not responsible for their content, availability, security or privacy practices. Your use of them is governed by their own terms.
+This guide links to and refers to third-party websites, tools and services, including GitHub, giscus, GoatCounter, YouTube and Cisco Packet Tracer. The walk-through video uses a simplified model network built in Cisco Packet Tracer; it is not affiliated with or endorsed by Cisco. The creator does not control and is not responsible for their content, availability, security or privacy practices. Your use of them is governed by their own terms.
 
 ## Comments and contributions
 

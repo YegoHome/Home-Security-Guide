@@ -124,6 +124,7 @@ Get-VMNetworkAdapter -VMName * | Format-Table VMName, SwitchName, IPAddresses -A
   <!-- 6 Find hallways -->
   <section class="book-page" aria-label="Step 4: Find every hallway">
     <h1>Step 4: Find Every Hallway</h1>
+    <div class="note"><strong>One hallway, one question:</strong> <em>does it still lead somewhere I use?</em> A hallway nobody walks is an open invitation &mdash; if you can't say who needs it, remove it and write it in the log.</div>
     <h3>Hyper-V hallways (Terminal (Admin))</h3>
     <div class="code" data-label="PowerShell — Admin"><pre>Get-NetNat
 Get-NetNatStaticMapping |
@@ -199,6 +200,20 @@ Get-NetNatStaticMapping |
       <li><span aria-hidden="true">✓</span><span>Logged every hallway and removed the ones you don't use</span></li>
       <li><span aria-hidden="true">✓</span><span>Confirmed the old outside doors are closed</span></li>
     </ul>
+    <div class="checkoff" data-part="3">
+      <h2>My progress</h2>
+      <p class="fine-print">Check each step you finished. Your checks and notes stay in this browser on this computer &mdash; they never leave your home.</p>
+      <ul class="do-list">
+        <li><label><input type="checkbox"> Identified my guest-room program and every guest room</label></li>
+        <li><label><input type="checkbox"> Checked how each guest room connects to the outside</label></li>
+        <li><label><input type="checkbox"> Walked and locked each guest room from the inside</label></li>
+        <li><label><input type="checkbox"> Logged every hallway and removed the ones I don't use</label></li>
+        <li><label><input type="checkbox"> Confirmed the old outside doors are closed</label></li>
+      </ul>
+      <label class="notes-label" for="checkoff-notes-3">My notes</label>
+      <textarea id="checkoff-notes-3" rows="4" placeholder="Which hallways did you remove? Which guest rooms do you keep?"></textarea>
+      <p class="fine-print">Prefer a file you can keep and print? Download the <a href="assets/Home-Security-Logbook.xlsx" download>logbook spreadsheet</a> &mdash; one tab per part, with the commands and column headers ready.</p>
+    </div>
     <h2>Next: Part 4, Sealed Envelopes</h2>
     <p>Locks decide <em>who</em> can reach a door. Part 4 makes sure that what's said through the doors you keep open is sealed (encrypted).</p>
     <h3>Sources</h3>

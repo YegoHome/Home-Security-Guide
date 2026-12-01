@@ -141,6 +141,7 @@
   <!-- 7 First lock -->
   <section class="book-page" aria-label="Step 5: Install your first lock">
     <h1>Step 5: Install Your First Lock</h1>
+    <div class="note"><strong>One lock, one question:</strong> <em>who should be able to try this door?</em> If the answer is "only my household," give it a household key. If it's "nobody," block it. The door stays &mdash; the locks decide who gets in.</div>
     <p>We'll lock door <strong>135</strong> (RPC, a Windows networking service).</p>
     <ol>
       <li>In the right-hand <strong>Actions</strong> panel, click <span class="highlight">New Rule...</span></li>
@@ -247,6 +248,7 @@
       <li>On <strong>this</strong> PC, run <code class="inline">ipconfig</code> and note the <strong>IPv4 Address</strong> (for example, 192.168.X.X).</li>
       <li>On <strong>another</strong> Windows PC on the same network, open Terminal and run:</li>
     </ol>
+    <div class="code" data-label="PowerShell — on the other PC"><pre>Test-NetConnection -ComputerName 192.168.X.X -Port 135</pre></div>
     <p>Replace the address with yours. <strong>TcpTestSucceeded : False</strong> means the door stayed shut. The test may pause for a while first, because Windows Firewall drops blocked visitors without replying.</p>
     <p class="path-only path-B"><strong>Path B note:</strong> if your network is set to Private, a test of door 445 from a home device can succeed. That's expected, because devices on your home network have a household key.</p>
     <p>Finish by typing <code class="inline">exit</code> to <strong>close the gate</strong>.</p>
@@ -271,6 +273,20 @@
       <li class="path-only path-B">Devices on your home network can still use files and printers from this PC.</li>
       <li>Any lock can be switched off or removed in seconds (page 11).</li>
     </ul>
+    <div class="checkoff" data-part="2">
+      <h2>My progress</h2>
+      <p class="fine-print">Check each step you finished. Your checks and notes stay in this browser on this computer &mdash; they never leave your home.</p>
+      <ul class="do-list">
+        <li><label><input type="checkbox"> Checked my house type (Public or Private network)</label></li>
+        <li><label><input type="checkbox"> Added my first <strong>Lock - </strong> rule at the security desk</label></li>
+        <li><label><input type="checkbox"> Gave a household key where the whole neighborhood didn't need in</label></li>
+        <li><label><input type="checkbox"> Verified my locks with the read-only command</label></li>
+        <li><label><input type="checkbox"> Practiced undoing a lock</label></li>
+      </ul>
+      <label class="notes-label" for="checkoff-notes-2">My notes</label>
+      <textarea id="checkoff-notes-2" rows="4" placeholder="Which doors did you lock? Any lock you had to undo?"></textarea>
+      <p class="fine-print">Prefer a file you can keep and print? Download the <a href="assets/Home-Security-Logbook.xlsx" download>logbook spreadsheet</a> &mdash; one tab per part, with the commands and column headers ready.</p>
+    </div>
     <h2>Next: Part 3, The Guest Rooms</h2>
     <p>If you use virtual machines (Hyper-V or VirtualBox), each one is a guest room with its own doors. Part 3 shows how to lock them and remove old hallways. No virtual machines? Skip to Part 4.</p>
     <h3>Sources</h3>
@@ -294,6 +310,7 @@
   </section>
 
 </main>
+<footer class="site-footer">Experimental learning guide · Use at your own risk · <a href="disclaimer.html">Disclaimer</a></footer>
 <script src="assets/site-config.js"></script>
 <script src="assets/guide.js"></script>
 </body>

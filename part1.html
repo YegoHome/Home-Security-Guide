@@ -54,11 +54,16 @@
       <ul style="margin-bottom:0">
         <li>An <strong>open door</strong> (LISTENING) is open and waiting. Anyone who can reach it can walk up and try to come in. Nobody needs to knock.</li>
         <li>An <strong>inside door</strong> only connects rooms inside your home. Other devices can't reach it.</li>
-        <li>A <strong>door on every side</strong> faces every network your computer is on. Only your locks decide who gets through.</li>
+        <li>A <strong>door on every side</strong> opens onto every network your computer is on — anyone who can reach it can walk up and <strong>try the lock</strong>. Only your locks decide who gets in.</li>
       </ul>
     </div>
     <h2>Today's goal</h2>
     <p>Make a list of the open doors, who opened each one, and which side of the house it faces. In Part 2, you'll use that list to decide which doors to lock.</p>
+    <div class="walkthrough" hidden>
+      <h2>Watch the walk-through</h2>
+      <div class="video-frame"></div>
+      <p class="fine-print">This video uses a simplified model network built in Cisco Packet Tracer, a free network simulator. It is not your computer, and your Windows screens may look different. The guide is not affiliated with or endorsed by Cisco.</p>
+    </div>
     <div class="note"><strong>Seeing open doors is normal.</strong> Many are part of Windows itself. The goal is to spot the ones that shouldn't be reachable from other devices.</div>
   </section>
 
@@ -96,7 +101,7 @@
       <li>To paste, <strong>right-click</strong> inside the window or press <span class="highlight">Ctrl + V</span>.</li>
       <li>Every command in Part 1 only reads information. None of them change anything.</li>
     </ul>
-    <div class="note"><strong>Tip:</strong> every dark gray command box in this guide has a <strong>Copy</strong> button. Copying avoids typing mistakes.</div>
+    <div class="note"><strong>Tip:</strong> every gray command box in this guide has a <strong>Copy</strong> button. Copying avoids typing mistakes.</div>
   </section>
 
   <!-- 5 netstat -->
@@ -131,11 +136,12 @@
     <div class="table-container">
       <table>
         <tr><th>Local Address starts with</th><th>In the house</th><th>Who could reach it</th></tr>
-        <tr><td><code class="inline">0.0.0.0</code> or <code class="inline">[::]</code></td><td><strong>Door on every side</strong></td><td>Devices on any network this computer is connected to, unless a lock stops them</td></tr>
-        <tr><td><code class="inline">127.0.0.1</code> or <code class="inline">[::1]</code></td><td><strong>Inside door</strong></td><td>Only programs on this same computer</td></tr>
+        <tr><td><code class="inline">0.0.0.0</code> or <code class="inline">[::]</code></td><td><strong>Door on every side</strong></td><td>Anyone who can reach this computer can walk up and try the lock</td></tr>
+        <tr><td><code class="inline">127.0.0.1</code> or <code class="inline">[::1]</code></td><td><strong>Inside door</strong></td><td>A door between rooms: only someone already inside your computer can try it</td></tr>
         <tr><td>A specific address, such as <code class="inline">192.168.X.X</code></td><td>A door on <strong>one</strong> side</td><td>Devices on the network that address belongs to</td></tr>
       </table>
     </div>
+    <div class="note"><strong>One door, one question:</strong> <em>who can try the lock and enter?</em> The address answers it. A door on every side (<code class="inline">0.0.0.0</code>) means anyone who can reach this computer can try it; an inside door (<code class="inline">127.0.0.1</code>) means only someone already inside can. Ask this question for every door you find — it's how you decide what to do next.</div>
     <div class="note"><strong>What to write down:</strong> every LISTENING line whose address starts with <code class="inline">0.0.0.0</code>, <code class="inline">[::]</code>, or a specific address. Inside doors (<code class="inline">127.0.0.1</code>, <code class="inline">[::1]</code>) can't be reached from other devices.</div>
   </section>
 
@@ -262,6 +268,20 @@ Door | Local Address | Program | Side of house | Part that handles it
       <li><span aria-hidden="true">✓</span><span>Matched doors to program names</span></li>
       <li><span aria-hidden="true">✓</span><span>Saved notes and closed the gate with <code class="inline">exit</code></span></li>
     </ul>
+    <div class="checkoff" data-part="1">
+      <h2>My progress</h2>
+      <p class="fine-print">Check each step you finished. Your checks and notes stay in this browser on this computer &mdash; they never leave your home.</p>
+      <ul class="do-list">
+        <li><label><input type="checkbox"> Opened a standard Terminal (the visitor pass)</label></li>
+        <li><label><input type="checkbox"> Listed open doors with <code class="inline">netstat -ano</code></label></li>
+        <li><label><input type="checkbox"> Checked who can try the lock on each door</label></li>
+        <li><label><input type="checkbox"> Matched doors to program names</label></li>
+        <li><label><input type="checkbox"> Saved notes and closed the gate with <code class="inline">exit</code></label></li>
+      </ul>
+      <label class="notes-label" for="checkoff-notes-1">My notes</label>
+      <textarea id="checkoff-notes-1" rows="4" placeholder="Which doors surprised you? Which are you keeping, and why?"></textarea>
+      <p class="fine-print">Prefer a file you can keep and print? Download the <a href="assets/Home-Security-Logbook.xlsx" download>logbook spreadsheet</a> &mdash; one tab per part, with the commands and column headers ready.</p>
+    </div>
     <h2>Next: Part 2, Managing the Locks</h2>
     <p>You'll choose your house type (Public or Private network), then lock the risky doors on your list using Windows Defender Firewall.</p>
     <h3>Sources</h3>
@@ -281,6 +301,7 @@ Door | Local Address | Program | Side of house | Part that handles it
   </section>
 
 </main>
+<footer class="site-footer">Experimental learning guide · Use at your own risk · <a href="disclaimer.html">Disclaimer</a></footer>
 <script src="assets/site-config.js"></script>
 <script src="assets/guide.js"></script>
 </body>

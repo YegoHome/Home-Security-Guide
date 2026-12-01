@@ -294,3 +294,41 @@ html { background: #e8d7c3; }
 .reviewed { font-size: 13px; color: var(--muted); text-align: center; margin-top: 10px; }
 .fine-print { font-size: 14px; color: var(--muted); }
 .giscus { margin-top: 18px; min-height: 120px; }
+
+/* ---------- Disclaimer notice and footer ---------- */
+.disclaimer-note { font-size: 14px; color: var(--ink-mid); text-align: center; margin: 14px auto 0; max-width: 520px; line-height: 1.6; }
+.disclaimer-note a, .site-footer a { color: var(--ink-strong); }
+.site-footer { max-width: 760px; margin: 16px auto 0; text-align: center; font-size: 13px; color: var(--ink-mid); line-height: 1.6; }
+.disclaimer-page h2 { font-size: 18px; }
+.disclaimer-page p { font-size: 15.5px; }
+
+/* ---------- Walk-through video ---------- */
+.walkthrough { margin: 22px 0 6px; }
+.walkthrough h2 { margin-top: 0; }
+.video-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #2b2420; border-radius: 6px; overflow: hidden; margin-bottom: 10px; }
+.video-frame iframe, .video-frame video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+/* ---------- My progress checkoff ---------- */
+.checkoff { margin-top: 26px; border-top: 2px dashed var(--line); padding-top: 14px; }
+.checkoff h2 { margin-bottom: 4px; }
+.checkoff .fine-print { margin-bottom: 10px; }
+.do-list { list-style: none; margin: 0 0 12px 0; }
+.do-list li { margin: 0 0 7px 0; }
+.do-list label { display: flex; align-items: flex-start; gap: 9px; cursor: pointer; font-size: 15.5px; line-height: 1.45; }
+.do-list input[type=checkbox] { width: 19px; height: 19px; margin: 2px 0 0 0; accent-color: var(--btn); flex: 0 0 auto; }
+.do-list input[type=checkbox]:checked + * { color: var(--ink-mid); }
+.notes-label { display: block; font-weight: bold; font-size: 14px; margin: 4px 0 6px; }
+.checkoff textarea { width: 100%; box-sizing: border-box; border: 1px solid var(--line); border-radius: 8px;
+  padding: 9px 11px; font: inherit; font-size: 14.5px; color: var(--ink); background: var(--paper); resize: vertical; }
+.checkoff textarea:focus { outline: 2px solid var(--tan); border-color: var(--tan); }
+.checkoff .fine-print:last-child { margin: 10px 0 0 0; }
+
+/* Cover: breathing room under the CTA button and between the two small-print lines */
+.cover-logbook { font-size: 13.5px; color: var(--ink-mid); text-align: center; margin: 10px auto 0; max-width: 520px; line-height: 1.6; }
+.book-cover .btn + .disclaimer-note, .disclaimer-note { margin-top: 18px; }
+.disclaimer-note + .cover-logbook { margin-top: 8px; }
+
+/* Header row: keep home title, part dots, and Key Ring button on one optical line */
+.topbar { align-items: center; }
+.topbar a.home { line-height: 30px; display: inline-block; }
+.keyring-btn { height: 30px; line-height: 1; }

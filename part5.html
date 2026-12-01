@@ -126,7 +126,7 @@ Add-Section 'File sharing - Part 4' (Get-SmbServerConfiguration -ErrorAction Sil
     <p>Some readings, such as your firewall rules, may need the master keys. The scheduled patrol runs with them, so test it the same way: open <strong>Terminal (Admin)</strong> and run:</p>
     <div class="code" data-label="PowerShell — Admin"><pre>powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\SecurityPatrol\Patrol.ps1"
 explorer "$env:USERPROFILE\SecurityPatrol"</pre></div>
-    <p>A File Explorer window opens with a new file named like <strong>Patrol_YYYY-MM-DD_1430.txt</strong>. Open it and check each section has content, or says <strong>(none found)</strong>.</p>
+    <p>A File Explorer window opens with a new file named like <strong>Patrol_2026-11-09_1430.txt</strong>. Open it and check each section has content, or says <strong>(none found)</strong>.</p>
     <div class="note"><strong>About <code class="inline">-ExecutionPolicy Bypass</code>:</strong> Windows blocks scripts by default. This option allows this one run only. It doesn't change your computer's settings.</div>
     <div class="table-container">
       <table>
@@ -160,6 +160,7 @@ Unregister-ScheduledTask -TaskName 'Home Security Patrol' -Confirm:$false   # re
   <!-- 7 Compare -->
   <section class="book-page" aria-label="Step 4: Compare logbooks">
     <h1>Step 4: Compare Two Logbooks</h1>
+    <div class="note"><strong>One patrol, one question:</strong> <em>what changed since last month?</em> A new door nobody remembers adding is the whole reason the patrol exists &mdash; find it, name it, decide.</div>
     <p>Once you have two logbooks, this shows only what changed:</p>
     <div class="code" data-label="PowerShell"><pre>$logs = Get-ChildItem "$env:USERPROFILE\SecurityPatrol\Patrol_*.txt" | Sort-Object LastWriteTime | Select-Object -Last 2
 Compare-Object (Get-Content $logs[0].FullName) (Get-Content $logs[1].FullName)</pre></div>
@@ -250,6 +251,21 @@ Compare-Object (Get-Content $logs[0].FullName) (Get-Content $logs[1].FullName)</
       </table>
     </div>
     <div class="ok"><strong>Remember:</strong> if anything stops working after a change, undo that one change first (Part 2, Step 8). You always have the power to undo.</div>
+
+    <div class="checkoff" data-part="5">
+      <h2>My progress</h2>
+      <p class="fine-print">Check each step you finished. Your checks and notes stay in this browser on this computer &mdash; they never leave your home.</p>
+      <ul class="do-list">
+        <li><label><input type="checkbox"> Created the read-only patrol script</label></li>
+        <li><label><input type="checkbox"> Ran my first patrol and saved the logbook</label></li>
+        <li><label><input type="checkbox"> Scheduled the patrol every four weeks</label></li>
+        <li><label><input type="checkbox"> Compared two logbooks</label></li>
+        <li><label><input type="checkbox"> Used a TEMP test door safely and removed it the same day</label></li>
+      </ul>
+      <label class="notes-label" for="checkoff-notes-5">My notes</label>
+      <textarea id="checkoff-notes-5" rows="4" placeholder="Patrol date, doors found, anything new since last month."></textarea>
+      <p class="fine-print">Prefer a file you can keep and print? Download the <a href="assets/Home-Security-Logbook.xlsx" download>logbook spreadsheet</a> &mdash; one tab per part, with the commands and column headers ready.</p>
+    </div>
   </section>
 
   <!-- 12 Sources -->
@@ -276,6 +292,7 @@ Compare-Object (Get-Content $logs[0].FullName) (Get-Content $logs[1].FullName)</
   </section>
 
 </main>
+<footer class="site-footer">Experimental learning guide · Use at your own risk · <a href="disclaimer.html">Disclaimer</a></footer>
 <script src="assets/site-config.js"></script>
 <script src="assets/guide.js"></script>
 </body>
