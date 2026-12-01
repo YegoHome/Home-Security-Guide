@@ -72,15 +72,20 @@
       <li>Find the <strong>PID</strong> column &mdash; the badge numbers from the page before, listed next to each program name.</li>
     </ol>
     <h2>Example — your screen will differ</h2>
-    <div class="table-container">
-      <table>
-        <tr><th>Name</th><th>PID</th><th>What it is</th></tr>
-        <tr><td>System</td><td class="highlight">4</td><td>Windows' own core. Always PID 4.</td></tr>
-        <tr><td>svchost.exe</td><td class="highlight">1052</td><td>A Windows service host. Many services share this name.</td></tr>
-        <tr><td>Spotify.exe</td><td class="highlight">3920</td><td>A program you installed yourself.</td></tr>
-      </table>
+    <div class="tm" role="img" aria-label="Example of the Task Manager Details tab">
+      <div class="tm-titlebar">Task Manager</div>
+      <div class="tm-tabs"><span>Processes</span><span>Performance</span><span>App history</span><span>Startup</span><span>Users</span><span class="tm-active">Details</span><span>Services</span></div>
+      <div class="tm-body">
+        <table>
+          <tr><th>Name</th><th class="tm-pid-col">PID<br><span class="tm-pid-hint">the badge number</span></th><th>Status</th><th>User name</th><th>CPU</th><th>Memory (active)</th></tr>
+          <tr><td>System</td><td class="tm-pid-col">4</td><td>Running</td><td>SYSTEM</td><td>0%</td><td>0.1 MB</td></tr>
+          <tr><td>svchost.exe</td><td class="tm-pid-col">1052</td><td>Running</td><td>NETWORK SERVICE</td><td>0%</td><td>9.8 MB</td></tr>
+          <tr><td>Spotify.exe</td><td class="tm-pid-col">3920</td><td>Running</td><td>YourName</td><td>0.3%</td><td>285.1 MB</td></tr>
+          <tr><td>MsMpEng.exe</td><td class="tm-pid-col">2208</td><td>Running</td><td>SYSTEM</td><td>1.2%</td><td>312.6 MB</td></tr>
+        </table>
+      </div>
     </div>
-    <p class="fine-print">Example rows only, to show the shape of the screen. Right-clicking any row offers <strong>Open file location</strong> (where the program lives on your disk) and <strong>Search online</strong> (what other people say it is) &mdash; the same lookup Part 1 uses for doors you don't recognize.</p>
+    <p class="fine-print">Example rows only, to show the shape of the screen. The <strong>PID</strong> column is highlighted above &mdash; the same badge number Part 1's commands show next to each open door. System is always PID 4; svchost.exe hosts many Windows services under one name; Spotify.exe is a program you installed yourself. Right-clicking any row offers <strong>Open file location</strong> (where the program lives on your disk) and <strong>Search online</strong> (what other people say it is) &mdash; the same lookup Part 1 uses for doors you don't recognize.</p>
     <div class="ok"><strong>You're ready.</strong> An open door doesn't mean you're being hacked &mdash; it means you're reachable. For every door you find, you'll name it, justify it, and secure it. Part 1 is the walk where you start.</div>
     <button class="btn" type="button" data-action="next">Begin Part 1 →</button>
   </section>
