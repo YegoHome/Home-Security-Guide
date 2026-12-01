@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home Security Guide — Part 0: The Primer</title>
+<meta property="og:title" content="Home Security Guide — Part 0: The Primer">
+<meta name="description" content="Part 0 of 5: the words every part builds on — what a program is, what a port (door) is, and what the PID number means, all in one short read. Nothing to run, nothing to change.">
+<meta property="og:description" content="Part 0 of 5: the words every part builds on — what a program is, what a port (door) is, and what the PID number means, all in one short read. Nothing to run, nothing to change.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/guide.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to the guide</a>
+<header class="topbar">
+  <a class="home" href="index.html">Home Security Guide</a>
+  <nav aria-label="Parts of the guide">
+    <ul class="part-dots">
+      <li><a href="part0.html" aria-current="page" aria-label="Part 0: The Primer">0</a></li>
+      <li><a href="part1.html" aria-label="Part 1: The Security Walk">1</a></li>
+      <li><a href="part2.html" aria-label="Part 2: Managing the Locks">2</a></li>
+      <li><a href="part3.html" aria-label="Part 3: The Guest Rooms">3</a></li>
+      <li><a href="part4.html" aria-label="Part 4: Sealed Envelopes">4</a></li>
+      <li><a href="part5.html" aria-label="Part 5: The Regular Patrol">5</a></li>
+    </ul>
+  </nav>
+  <button class="keyring-btn" type="button">Key Ring</button>
+</header>
+
+<main id="main" class="book-container" data-next-href="part1.html" data-next-label="Begin Part 1">
+
+  <!-- 1 Cover -->
+  <section class="book-page" aria-label="Cover">
+    <div class="cover-page">
+      <p class="cover-kicker">Start here — 5 minutes</p>
+      <div class="cover-decorator" aria-hidden="true">📖 🔑</div>
+      <h1 class="cover-title">Your Home Security Guide</h1>
+      <p class="cover-subtitle">Part 0: The Primer</p>
+      <div class="decorative-line"></div>
+      <p>Every part of this guide leans on three words: <strong>program</strong>, <strong>door</strong> (port), and <strong>PID</strong>. You'll meet them on every page, so here they are, explained once, before you start.</p>
+      <p><strong>In this part, you run nothing and change nothing.</strong> You only read.</p>
+      <div class="meta-row"><span>About 5 minutes</span><span>No commands to type</span><span>No administrator rights needed</span></div>
+      <button class="btn" type="button" data-action="next">Learn the three words →</button>
+      <p class="disclaimer-note">This is an experimental learning guide. If you apply any step, you do so at your own risk. Please read the <a href="disclaimer.html">Disclaimer</a> first.</p>
+    </div>
+  </section>
+
+  <!-- 2 The three words -->
+  <section class="book-page" aria-label="The three words">
+    <h1>The Three Words</h1>
+
+    <h2>What is a program?</h2>
+    <p>A <strong>program</strong> is any software running on your computer. Some you installed yourself — a browser, a music player, a game. Some are parts of Windows itself, like <strong>System</strong> (PID 4) and <strong>svchost</strong>, which quietly run the machinery behind the scenes. A program has a name you can read, like <code class="inline">Spotify.exe</code> or <code class="inline">svchost.exe</code>.</p>
+
+    <h2>What is a door (a port)?</h2>
+    <p>A <strong>port</strong> is a numbered opening a program can open so other devices can talk to it. Think of an apartment building: the street address gets you to the building, and the apartment number gets you to the right resident. Your computer's address gets a device to your computer, and the <strong>port number</strong> gets the conversation to the right program. Door 445, for example, belongs to Windows file sharing; door 3389 belongs to Remote Desktop. Every port number you'll meet in this guide is just that: an apartment number with a program living behind it.</p>
+    <div class="note"><strong>How the two relate:</strong> a program <em>opens</em> the door. If you close the door, the program still runs &mdash; it just can't be reached from outside. That is exactly what a firewall lock in Part 2 does.</div>
+
+    <h2>What is a PID?</h2>
+    <p>When a program starts running, Windows gives that running copy a badge number called the <strong>PID</strong> (process ID). The same program started twice gets two PIDs, and PIDs change every time your computer restarts. A PID is <em>not</em> a port number and <em>not</em> a version number &mdash; it is just Windows' temporary name tag for a running program.</p>
+    <div class="ok"><strong>Why you'll care:</strong> when Part 1's commands show you an open door, they show the PID next to it. The PID is the thread that leads you from <em>a door is open</em> to <em>this exact program opened it</em> &mdash; which is how you name it, justify it, and secure it.</div>
+  </section>
+
+  <!-- 3 Task Manager visual + tie-in -->
+  <section class="book-page" aria-label="Seeing programs on your own screen">
+    <h1>Seeing It on Your Own Screen</h1>
+    <p>You don't need to take our word for any of this. Windows ships a built-in program viewer called <strong>Task Manager</strong>, and everything above is visible in it:</p>
+    <ol>
+      <li>Press <span class="highlight">Ctrl + Shift + Esc</span>.</li>
+      <li>Select <strong>Details</strong> (on some screens, click <strong>More details</strong> first).</li>
+      <li>Find the <strong>PID</strong> column &mdash; the badge numbers from the page before, listed next to each program name.</li>
+    </ol>
+    <h2>Example — your screen will differ</h2>
+    <div class="table-container">
+      <table>
+        <tr><th>Name</th><th>PID</th><th>What it is</th></tr>
+        <tr><td>System</td><td class="highlight">4</td><td>Windows' own core. Always PID 4.</td></tr>
+        <tr><td>svchost.exe</td><td class="highlight">1052</td><td>A Windows service host. Many services share this name.</td></tr>
+        <tr><td>Spotify.exe</td><td class="highlight">3920</td><td>A program you installed yourself.</td></tr>
+      </table>
+    </div>
+    <p class="fine-print">Example rows only, to show the shape of the screen. Right-clicking any row offers <strong>Open file location</strong> (where the program lives on your disk) and <strong>Search online</strong> (what other people say it is) &mdash; the same lookup Part 1 uses for doors you don't recognize.</p>
+    <div class="ok"><strong>You're ready.</strong> An open door doesn't mean you're being hacked &mdash; it means you're reachable. For every door you find, you'll name it, justify it, and secure it. Part 1 is the walk where you start.</div>
+    <button class="btn" type="button" data-action="next">Begin Part 1 →</button>
+  </section>
+
+</main>
+<footer class="site-footer">Experimental learning guide · Use at your own risk · <a href="disclaimer.html">Disclaimer</a></footer>
+<script src="assets/site-config.js"></script>
+<script src="assets/guide.js"></script>
+</body>
+</html>

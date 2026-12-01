@@ -17,6 +17,7 @@
   <a class="home" href="index.html">Home Security Guide</a>
   <nav aria-label="Parts of the guide">
     <ul class="part-dots">
+      <li><a href="part0.html" aria-label="Part 0: The Primer">0</a></li>
       <li><a href="part1.html" aria-label="Part 1: The Security Walk">1</a></li>
       <li><a href="part2.html" aria-label="Part 2: Managing the Locks">2</a></li>
       <li><a href="part3.html" aria-label="Part 3: The Guest Rooms">3</a></li>
@@ -39,7 +40,9 @@
       <div class="decorative-line"></div>
       <p>Homes change. New apps open doors, tests leave doors ajar, and old hallways get forgotten. A regular <strong>patrol</strong> catches these changes early.</p>
       <div class="meta-row"><span>About 25 minutes to set up</span><span>5 minutes each month after that</span></div>
+      <div class="note"><strong>The words this part lives on:</strong> a <strong>patrol</strong> is the same walk you took in Part 1, repeated on a schedule, and a <strong>logbook</strong> is the dated record of every door you found. Comparing two logbooks is how you spot what changed.</div>
       <button class="btn" type="button" data-action="next">Set up the patrol →</button>
+      <p class="fine-print">If a change in this part breaks something, the <a href="part2.html">recovery ladder in Part 2</a> tells you which rung to use, in order.</p>
       <p class="disclaimer-note">This is an experimental learning guide. If you apply any step, you do so at your own risk. Please read the <a href="disclaimer.html">Disclaimer</a> first.</p>
     </div>
   </section>
@@ -48,7 +51,7 @@
   <section class="book-page" aria-label="How the patrol works">
     <h1>How the Patrol Works</h1>
     <div class="metaphor">
-      <span class="tag">The house metaphor</span>
+      <span class="tag">From a home security point of view</span>
       <ul style="margin-bottom:0">
         <li>The <strong>patrol</strong> is a regular walk through your home with a flashlight. It only looks and changes nothing.</li>
         <li>The <strong>logbook</strong> is a dated text file the patrol writes, so you can compare this month with last month.</li>
@@ -252,6 +255,9 @@ Compare-Object (Get-Content $logs[0].FullName) (Get-Content $logs[1].FullName)</
     </div>
     <div class="ok"><strong>Remember:</strong> if anything stops working after a change, undo that one change first (Part 2, Step 8). You always have the power to undo.</div>
 
+    <h2>What have we discovered?</h2>
+    <p>Your home now has a routine, not just a snapshot. Doors change quietly over time &mdash; a new program installs one, an update opens one back up. The patrol is how you stay ahead of that instead of reacting to it.</p>
+    <div class="note"><strong>On every patrol, for every new door you find:</strong> <strong>Name it</strong> &mdash; which program or service lives here? <strong>Justify it</strong> &mdash; can you explain why it is open? <strong>Secure it</strong> &mdash; if the answer is no, Parts 1&ndash;4 hold the exact steps to lock, key, or seal it. The goal was never a home with zero doors &mdash; it is a home where no door surprises you.</div>
     <div class="checkoff" data-part="5">
       <h2>My progress</h2>
       <p class="fine-print">Check each step you finished. Your checks and notes stay in this browser on this computer &mdash; they never leave your home.</p>

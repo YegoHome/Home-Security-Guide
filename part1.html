@@ -17,6 +17,7 @@
   <a class="home" href="index.html">Home Security Guide</a>
   <nav aria-label="Parts of the guide">
     <ul class="part-dots">
+      <li><a href="part0.html" aria-label="Part 0: The Primer">0</a></li>
       <li><a href="part1.html" aria-current="page" aria-label="Part 1: The Security Walk">1</a></li>
       <li><a href="part2.html" aria-label="Part 2: Managing the Locks">2</a></li>
       <li><a href="part3.html" aria-label="Part 3: The Guest Rooms">3</a></li>
@@ -40,6 +41,7 @@
       <p>Think of your computer as your home. Just like you check your doors and windows before going to sleep, we're going to take a walk around your digital home.</p>
       <p><strong>In this part, we change nothing.</strong> We only look.</p>
       <div class="meta-row"><span>About 15 minutes</span><span>No administrator rights needed</span></div>
+      <div class="note"><strong>The three words from the primer:</strong> a <strong>program</strong> opens a numbered <strong>door</strong> (port) so other devices can talk to it, and the <strong>PID</strong> is its badge number while it runs. Need a refresher? <a href="part0.html">Revisit Part 0</a>.</div>
       <button class="btn" type="button" data-action="next">Start the walk →</button>
       <p class="disclaimer-note">This is an experimental learning guide. If you apply any step, you do so at your own risk. Please read the <a href="disclaimer.html">Disclaimer</a> first.</p>
     </div>
@@ -50,7 +52,7 @@
     <h1>How Your Digital Home Works</h1>
     <p>Programs on your computer open numbered <strong>doors</strong> (called <em>ports</em>) so other devices can talk to them. Door 445, for example, is used for Windows file sharing.</p>
     <div class="metaphor">
-      <span class="tag">The house metaphor</span>
+      <span class="tag">From a home security point of view</span>
       <ul style="margin-bottom:0">
         <li>An <strong>open door</strong> (LISTENING) is open and waiting. Anyone who can reach it can walk up and try to come in. Nobody needs to knock.</li>
         <li>An <strong>inside door</strong> only connects rooms inside your home. Other devices can't reach it.</li>
@@ -58,7 +60,8 @@
       </ul>
     </div>
     <h2>Today's goal</h2>
-    <p>Make a list of the open doors, who opened each one, and who can try the lock and enter. In Part 2, you'll use that list to decide which doors to lock.</p>
+    <p>Make a list of the open doors, who opened each one, and who can try the lock and enter. For each door you find, you'll <strong>name it</strong> (which program lives here), <strong>justify it</strong> (does it need to be reachable?), and prepare to <strong>secure it</strong> in Part 2.</p>
+    <div class="ok"><strong>The key insight, before you start:</strong> an open door doesn't mean you're being hacked &mdash; it means you're <strong>reachable</strong>. Someone <em>could</em> walk up and try the handle. Your job isn't to board up every window; it's to know which doors are supposed to be open, who can use them, and whether they're locked tight enough.</div>
     <div class="walkthrough" hidden>
       <h2>Watch the walk-through</h2>
       <div class="video-frame"></div>
@@ -101,7 +104,7 @@
       <li>To paste, <strong>right-click</strong> inside the window or press <span class="highlight">Ctrl + V</span>.</li>
       <li>Every command in Part 1 only reads information. None of them change anything.</li>
     </ul>
-    <div class="note"><strong>Tip:</strong> every gray command box in this guide has a <strong>Copy</strong> button. Copying avoids typing mistakes.</div>
+    <div class="note"><strong>Tip:</strong> every dark gray command box in this guide has a <strong>Copy</strong> button. Copying avoids typing mistakes.</div>
   </section>
 
   <!-- 5 netstat -->
@@ -211,8 +214,8 @@
     </ol>
     <h3>A simple notes template</h3>
     <div class="code" data-label="Copy into Notepad"><pre>Security Walk - date: __________
-Door | Local Address | Program | Who can try it | Part that handles it
-445  | 0.0.0.0       | System  | anyone        | Part 2
+Door | Local Address | Program (name it) | Who can try it | Why is it open? (justify it) | Handled in (secure it)
+445  | 0.0.0.0       | System            | anyone        | file sharing for the printer | Part 2
 </pre></div>
     <div class="ok"><strong>Good habit:</strong> keep this first file. In Part 5, your regular patrol will save dated logbooks you can compare with it.</div>
   </section>
@@ -261,6 +264,9 @@ Door | Local Address | Program | Who can try it | Part that handles it
   <!-- 12 Summary + sources -->
   <section class="book-page" aria-label="Summary">
     <h1>Part 1 Complete</h1>
+    <h2>What have we discovered?</h2>
+    <p>You now hold a map of every door on this computer &mdash; every program or service waiting to talk to something outside. An open door does not mean you are being hacked. It means you are <strong>reachable</strong>. The real question is not <em>is this door open?</em> but <strong>is this door supposed to be open, and do I know who can try the lock and enter?</strong></p>
+    <div class="note"><strong>For each door on your list:</strong> <strong>Name it</strong> &mdash; which program or service lives here? <strong>Justify it</strong> &mdash; does it truly need to be reachable from the network, or could it live behind a wall instead? <strong>Secure it</strong> &mdash; if it must stay open, Parts 2&ndash;4 will show you how to limit who can use it. This is not about closing every door &mdash; that would make the house useless. It is about knowing which doors are there, why they are open, and whether they are secured well enough for peace of mind.</div>
     <div class="checkoff" data-part="1">
       <h2>My progress</h2>
       <p class="fine-print">Check each step you finished. Your checks and notes stay in this browser on this computer &mdash; they never leave your home.</p>

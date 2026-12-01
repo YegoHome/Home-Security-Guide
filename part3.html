@@ -17,6 +17,7 @@
   <a class="home" href="index.html">Home Security Guide</a>
   <nav aria-label="Parts of the guide">
     <ul class="part-dots">
+      <li><a href="part0.html" aria-label="Part 0: The Primer">0</a></li>
       <li><a href="part1.html" aria-label="Part 1: The Security Walk">1</a></li>
       <li><a href="part2.html" aria-label="Part 2: Managing the Locks">2</a></li>
       <li><a href="part3.html" aria-current="page" aria-label="Part 3: The Guest Rooms">3</a></li>
@@ -39,8 +40,10 @@
       <div class="decorative-line"></div>
       <p>Your front doors are locked. But if you run <strong>virtual machines</strong>, you also have <strong>guest rooms</strong> inside your home, and each one has its own doors.</p>
       <div class="meta-row"><span>About 20 minutes per guest room</span><span>Administrator permission needed</span></div>
+      <div class="note"><strong>The words this part lives on:</strong> a <strong>guest room</strong> is a virtual machine living inside your PC, and a <strong>hallway</strong> is a forwarded port leading from the outside world straight to it. You'll take a checkpoint (a saved copy of the room) before walking inside.</div>
       <p class="path-badge">No virtual machines? You can skip ahead to <a href="part4.html">Part 4</a>.</p>
       <button class="btn" type="button" data-action="next">Visit the guest rooms →</button>
+      <p class="fine-print">If a change in this part breaks something, the <a href="part2.html">recovery ladder in Part 2</a> tells you which rung to use, in order.</p>
       <p class="disclaimer-note">This is an experimental learning guide. If you apply any step, you do so at your own risk. Please read the <a href="disclaimer.html">Disclaimer</a> first.</p>
     </div>
   </section>
@@ -49,7 +52,7 @@
   <section class="book-page" aria-label="How guest rooms work">
     <h1>How Guest Rooms Work</h1>
     <div class="metaphor">
-      <span class="tag">The house metaphor</span>
+      <span class="tag">From a home security point of view</span>
       <ul style="margin-bottom:0">
         <li>A <strong>guest room</strong> (virtual machine) is a separate computer running inside yours. It has <strong>its own doors and its own locks</strong>.</li>
         <li>The locks from Part 2 protect <strong>your</strong> doors. They don't lock the guest room's doors. Each guest room needs its own walk and its own locks.</li>
@@ -105,6 +108,7 @@ Get-VMNetworkAdapter -VMName * | Format-Table VMName, SwitchName, IPAddresses -A
   <!-- 5 Walk inside -->
   <section class="book-page" aria-label="Step 3: Walk and lock each guest room">
     <h1>Step 3: Walk and Lock Each Guest Room</h1>
+    <div class="note"><strong>Before you walk inside, take a picture of the room as it is.</strong> Both guest-room programs can save a <strong>checkpoint</strong> (Hyper-V) or <strong>snapshot</strong> (VirtualBox) &mdash; a saved copy of the guest exactly as it stands right now. The original stays untouched; you work on the copy, and you can return to it with one click if anything inside goes sideways. If your guest rooms hold anything you care about, this one click is the cheapest insurance in the whole guide.</div>
     <p>Start the guest room and sign in <strong>inside it</strong>. Everything on this page happens inside the guest, not on your own computer.</p>
     <h3>Windows guest rooms</h3>
     <ol>
@@ -193,6 +197,9 @@ Get-NetNatStaticMapping |
   <!-- 10 Summary -->
   <section class="book-page" aria-label="Summary">
     <h1>Part 3 Complete</h1>
+    <h2>What have we discovered?</h2>
+    <p>Each guest room keeps its own doors, and some rooms have hallways &mdash; forwarded ports &mdash; leading straight from the outside world to them. A hallway is not automatically bad; it is a door you cannot see unless you walk inside the room.</p>
+    <div class="note"><strong>For each guest room you walked:</strong> <strong>Name it</strong> &mdash; which guest is this, and which doors does it keep? <strong>Justify it</strong> &mdash; does each hallway still lead somewhere you use? <strong>Secure it</strong> &mdash; stale hallways you removed are gone, and the rooms that remain hold their own locks from the inside.</div>
     <div class="checkoff" data-part="3">
       <h2>My progress</h2>
       <p class="fine-print">Check each step you finished. Your checks and notes stay in this browser on this computer &mdash; they never leave your home.</p>

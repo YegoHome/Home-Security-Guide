@@ -17,6 +17,7 @@
   <a class="home" href="index.html">Home Security Guide</a>
   <nav aria-label="Parts of the guide">
     <ul class="part-dots">
+      <li><a href="part0.html" aria-label="Part 0: The Primer">0</a></li>
       <li><a href="part1.html" aria-label="Part 1: The Security Walk">1</a></li>
       <li><a href="part2.html" aria-label="Part 2: Managing the Locks">2</a></li>
       <li><a href="part3.html" aria-label="Part 3: The Guest Rooms">3</a></li>
@@ -39,7 +40,9 @@
       <div class="decorative-line"></div>
       <p>Some doors stay open on purpose, such as Remote Desktop or file sharing. For those, the goal changes: make sure everything said through them is <strong>sealed</strong>.</p>
       <div class="meta-row"><span>About 20 minutes</span><span>Mostly read-only checks</span></div>
+      <div class="note"><strong>The words this part lives on:</strong> a <strong>talking door</strong> carries a conversation between your PC and another device, and a <strong>sealed envelope</strong> (TLS) means nobody between them can read what's inside. Most steps here only read &mdash; nothing is sealed until you choose to.</div>
       <button class="btn" type="button" data-action="next">Start this section →</button>
+      <p class="fine-print">If a change in this part breaks something, the <a href="part2.html">recovery ladder in Part 2</a> tells you which rung to use, in order.</p>
       <p class="disclaimer-note">This is an experimental learning guide. If you apply any step, you do so at your own risk. Please read the <a href="disclaimer.html">Disclaimer</a> first.</p>
     </div>
   </section>
@@ -48,7 +51,7 @@
   <section class="book-page" aria-label="How sealed envelopes work">
     <h1>Locks and Envelopes</h1>
     <div class="metaphor">
-      <span class="tag">The house metaphor</span>
+      <span class="tag">From a home security point of view</span>
       <ul style="margin-bottom:0">
         <li>A <strong>lock</strong> (Parts 2 and 3) decides <strong>who</strong> can reach a door.</li>
         <li>A <strong>postcard</strong> (unencrypted traffic) can be read by anyone it passes on the way.</li>
@@ -97,7 +100,7 @@
       <li><strong>Don't use it?</strong> Turn <strong>Remote Desktop</strong> to <strong>Off</strong>. That closes door 3389.</li>
       <li><strong>Do use it?</strong> Make sure <strong>Require devices to use Network Level Authentication to connect</strong> is turned on. Microsoft <a href="http://learn.microsoft.com/en-us/windows/client-management/client-tools/connect-to-remote-aadj-pc" target="_blank" rel="noopener">recommends this option</a>.</li>
     </ol>
-    <div class="metaphor"><span class="tag">The house metaphor</span><strong>Network Level Authentication</strong> is an ID check at the gate. Visitors must prove who they are before the door even opens.</div>
+    <div class="metaphor"><span class="tag">From a home security point of view</span><strong>Network Level Authentication</strong> is an ID check at the gate. Visitors must prove who they are before the door even opens.</div>
     <h3>Confirm the envelope (read-only)</h3>
     <div class="code" data-label="PowerShell"><pre>Get-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control\Terminal Server\WinStations\RDP-Tcp' |
   Select-Object SecurityLayer, UserAuthentication</pre></div>
@@ -207,6 +210,9 @@ $ssl.Dispose(); $tcp.Dispose()</pre></div>
   <!-- 10 Summary -->
   <section class="book-page" aria-label="Summary">
     <h1>Part 4 Complete</h1>
+    <h2>What have we discovered?</h2>
+    <p>You now know which of your doors carry conversations in sealed envelopes and which travel as open postcards. A door left open is not the same as a conversation left unprotected &mdash; the question is whether the envelope is sealed before anyone can read what is inside.</p>
+    <div class="note"><strong>For each talking door you checked:</strong> <strong>Name it</strong> &mdash; which conversations pass through this door? <strong>Justify it</strong> &mdash; does this door need to talk at all, or could it stay closed? <strong>Secure it</strong> &mdash; if it must talk, it now asks for ID at the gate, holds a household key, and seals its envelopes with current TLS.</div>
     <div class="checkoff" data-part="4">
       <h2>My progress</h2>
       <p class="fine-print">Check each step you finished. Your checks and notes stay in this browser on this computer &mdash; they never leave your home.</p>

@@ -17,6 +17,7 @@
   <a class="home" href="index.html">Home Security Guide</a>
   <nav aria-label="Parts of the guide">
     <ul class="part-dots">
+      <li><a href="part0.html" aria-label="Part 0: The Primer">0</a></li>
       <li><a href="part1.html" aria-label="Part 1: The Security Walk">1</a></li>
       <li><a href="part2.html" aria-current="page" aria-label="Part 2: Managing the Locks">2</a></li>
       <li><a href="part3.html" aria-label="Part 3: The Guest Rooms">3</a></li>
@@ -40,6 +41,7 @@
       <p><strong>Welcome back.</strong> In Part 1, you walked around your digital home and wrote down which doors were open.</p>
       <p>Now you'll <strong>lock the risky ones</strong>.</p>
       <div class="meta-row"><span>About 20 minutes</span><span>Administrator permission needed</span><span>Have your Part 1 notes ready</span></div>
+      <div class="note"><strong>The words this part lives on:</strong> a <strong>lock</strong> is a firewall rule that closes a door to other devices, a <strong>household key</strong> lets only your home network through, and every lock has a matching <strong>undo</strong>. Before your first lock, you'll set a safety net you can always climb back down.</div>
       <button class="btn" type="button" data-action="next">Start this section →</button>
       <p class="disclaimer-note">This is an experimental learning guide. If you apply any step, you do so at your own risk. Please read the <a href="disclaimer.html">Disclaimer</a> first.</p>
     </div>
@@ -49,7 +51,7 @@
   <section class="book-page" aria-label="How locks work">
     <h1>How Locks Work</h1>
     <div class="metaphor">
-      <span class="tag">The house metaphor</span>
+      <span class="tag">From a home security point of view</span>
       <ul style="margin-bottom:0">
         <li>An <strong>open door</strong> = anyone who can reach it can walk up and try to come in.</li>
         <li>A <strong>locked door</strong> = visitors from other devices are stopped. Nobody has a key.</li>
@@ -64,6 +66,50 @@
       <li>Check your locks with one read-only command at the end.</li>
     </ol>
     <div class="note"><strong>Everything here can be undone.</strong> Page 11 shows how to switch off or remove any lock in seconds.</div>
+  </section>
+
+  <!-- 2b The first time you hold the master keys -->
+  <section class="book-page" aria-label="The first time you hold the master keys">
+    <h1>The First Time You Hold the Master Keys</h1>
+    <p>Part 1 only needed a visitor pass. Locks are a change, so Windows asks for the <strong>master keys</strong> before it lets anything change.</p>
+    <p>When you open <strong>Terminal (Admin)</strong> or run a command on these pages, a window will pop up asking <em>"Do you want to allow this app to make changes to your device?"</em> This is <strong>User Account Control</strong> (UAC). According to <a href="https://learn.microsoft.com/en-us/windows/security/operating-system-security/user-account-control/user-account-control-overview" target="_blank" rel="noopener">Microsoft's UAC overview</a>, it exists to make programs ask permission before making changes &mdash; a safety feature, not an error.</p>
+    <ul>
+      <li><strong>What you'll see:</strong> the screen dims, and Windows shows the name of the program asking for permission.</li>
+      <li><strong>What to do here:</strong> read it, then choose <strong>Yes</strong>. If you ever feel unsure, choose <strong>No</strong> &mdash; saying no leaves nothing half-changed.</li>
+      <li><strong>Closing the window later</strong> does not undo any lock you already installed. Undoing is a separate, deliberate step (Step 8).</li>
+    </ul>
+    <div class="ok"><strong>You stay in control:</strong> Windows asks every time, and every change in this part has a matching undo.</div>
+  </section>
+
+  <!-- 2c Your safety net -->
+  <section class="book-page" aria-label="Your safety net before the first lock">
+    <h1>Your Safety Net Before the First Lock</h1>
+    <p>Before you install your first lock, put two safety nets in place. Both take under a minute, both are built into Windows, and both let you return to exactly how today looked.</p>
+    <h3>1. Mark today as a return point</h3>
+    <p>Create a <strong>restore point</strong> &mdash; a dated snapshot of your settings that Windows can roll back to:</p>
+    <div class="code" data-label="PowerShell — Admin"><pre>Checkpoint-Computer -Description "Before Home Security Guide Part 2" -RestorePointType MODIFY_SETTINGS</pre></div>
+    <p class="fine-print">Documented in <a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/checkpoint-computer" target="_blank" rel="noopener">Microsoft's Checkpoint-Computer reference</a>. Windows allows one restore point per day by default; if it says one already exists today, that's fine &mdash; today is already marked.</p>
+    <h3>2. Save a copy of your firewall as it is right now</h3>
+    <p>Export every firewall rule to a file you can import back later:</p>
+    <div class="code" data-label="PowerShell — Admin"><pre>netsh advfirewall export "C:\Users\YourName\Desktop\firewall-before-part2.wfw"</pre></div>
+    <p class="fine-print">The <code class="inline">export</code> and <code class="inline">import</code> options are described in <a href="https://learn.microsoft.com/en-us/troubleshoot/windows-server/network-security/netsh-advfirewall-firewall-control-firewall-behavior" target="_blank" rel="noopener">Microsoft's netsh advfirewall reference</a>. To undo everything at once later: <code class="inline">netsh advfirewall import "C:\Users\YourName\Desktop\firewall-before-part2.wfw"</code></p>
+    <div class="note"><strong>Keep the file somewhere you can find it</strong> &mdash; the Desktop is fine. Note today's date in the guide's logbook so future-you knows what "before" looked like.</div>
+  </section>
+
+  <!-- 2d Doors that keep your home online -->
+  <section class="book-page" aria-label="Doors that keep your home online">
+    <h1>Doors That Keep Your Home Online</h1>
+    <p>Some doors are the wiring of your home itself. Locking them is how people accidentally knock out their own internet &mdash; so this guide will <strong>never</strong> ask you to lock them:</p>
+    <div class="table-container">
+      <table>
+        <tr><th>Door</th><th>Protocol</th><th>What it does</th></tr>
+        <tr><td><strong>53</strong></td><td>UDP/TCP</td><td>DNS &mdash; turns names like <code class="inline">example.com</code> into addresses</td></tr>
+        <tr><td><strong>67</strong></td><td>UDP</td><td>DHCP &mdash; hands devices their address on the network</td></tr>
+        <tr><td><strong>68</strong></td><td>UDP</td><td>DHCP &mdash; your computer's side of that conversation</td></tr>
+      </table>
+    </div>
+    <p class="fine-print">These assignments come from the <a href="https://www.iana.org/assignments/service-names-port-numbers/" target="_blank" rel="noopener">IANA Service Name and Transport Protocol Port Number Registry</a>, the official list of what each port number is for.</p>
+    <div class="warning"><strong>You'll likely never see these in your Part 1 list</strong> &mdash; they usually live on your router, not your PC. This page is here so you can walk with confidence: the guide will never point you at them.</div>
   </section>
 
   <!-- 3 House type -->
@@ -221,6 +267,7 @@
   <!-- 11 Undo -->
   <section class="book-page" aria-label="Step 8: Undoing a mistake">
     <h1>Step 8: Undoing a Mistake</h1>
+    <div class="warning"><strong>Only ever touch rules you created.</strong> Windows ships with many default rules that keep normal things working. Every rule you add in this guide starts with <strong>Lock -&nbsp;</strong> or <strong>TEMP -&nbsp;</strong>, so you can always tell yours apart. To list only yours: <code class="inline">Get-NetFirewallRule | Where-Object DisplayName -like "Lock - *"</code>. If a rule doesn't start with your prefix, leave it alone.</div>
     <p>If something you need stops working after a lock goes in (a printer, a shared folder, Nearby Sharing), undo that lock right away.</p>
     <h3>Switch a lock off (keeps it for later)</h3>
     <ol>
@@ -233,6 +280,19 @@
       <li>Right-click the lock → <strong>Delete</strong> → <strong>Yes</strong>.</li>
     </ol>
     <div class="ok"><strong>One lock at a time:</strong> after each new lock, try the features you care about. If one breaks, you'll know which lock caused it.</div>
+  </section>
+
+  <!-- 11b If something breaks: the recovery ladder -->
+  <section class="book-page" aria-label="If something breaks: the recovery ladder">
+    <h1>If Something Breaks: The Recovery Ladder</h1>
+    <p>A printer stops sharing. A folder won't open. Something you did this morning seems to have broken something tonight. Don't panic &mdash; climb the ladder from the top, and stop as soon as things work again.</p>
+    <ol>
+      <li><strong>Undo the one lock that matches.</strong> If a file-sharing or printer feature stopped working right after you locked door 445 or gave it a household key, undo that single lock (Step 8). This fixes almost everything, because you only changed one thing at a time.</li>
+      <li><strong>Import your firewall backup.</strong> If several locks are tangled, bring back the whole firewall as it was before Part 2: <code class="inline">netsh advfirewall import "C:\Users\YourName\Desktop\firewall-before-part2.wfw"</code></li>
+      <li><strong>Use your restore point.</strong> For anything beyond the firewall, roll Windows' settings back to the day you marked with <code class="inline">Checkpoint-Computer</code>: search the Start menu for <strong>Create a restore point</strong>, choose <strong>System Restore</strong>, and pick the point named "Before Home Security Guide Part 2".</li>
+      <li><strong>Ask for help.</strong> The <strong>Questions and Comments</strong> page at the end of each part is public &mdash; describe the part, the page number, and what you saw. Never post passwords, IP addresses, or full command output.</li>
+    </ol>
+    <div class="ok"><strong>The order matters:</strong> each rung is smaller and more precise than the one below it. Start at the top and you'll almost never need the bottom.</div>
   </section>
 
   <!-- 12 Test -->
@@ -273,6 +333,9 @@
       <li class="path-only path-B">Devices on your home network can still use files and printers from this PC.</li>
       <li>Any lock can be switched off or removed in seconds (page 11).</li>
     </ul>
+    <h2>What have we discovered?</h2>
+    <p>Every risky door on your list now has a decision behind it: locked, keyed to your household, or left open on purpose. A lock is not a judgment &mdash; a locked door still works; you have simply decided who gets a key.</p>
+    <div class="note"><strong>For each lock you added:</strong> <strong>Name it</strong> &mdash; which door does this rule protect? <strong>Justify it</strong> &mdash; why does this door need a lock instead of being closed? <strong>Secure it</strong> &mdash; does the rule allow only the addresses that truly need in? And remember: you always have the power to undo any one lock.</div>
     <div class="checkoff" data-part="2">
       <h2>My progress</h2>
       <p class="fine-print">Check each step you finished. Your checks and notes stay in this browser on this computer &mdash; they never leave your home.</p>
