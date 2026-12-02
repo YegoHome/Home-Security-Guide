@@ -115,7 +115,7 @@
       <li>To paste, <strong>right-click</strong> inside the window or press <span class="highlight">Ctrl + V</span>.</li>
       <li>Every command in Part 1 only reads information. None of them change anything.</li>
     </ul>
-    <div class="note"><strong>Tip:</strong> every dark gray command box in this guide has a <strong>Copy</strong> button. Copying avoids typing mistakes.</div>
+    <div class="note"><strong>Tip:</strong> every gray command box in this guide has a <strong>Copy</strong> button. Copying avoids typing mistakes.</div>
   </section>
 
   <!-- 5 netstat -->
@@ -127,11 +127,11 @@
     <h3>The Decoder Ring</h3>
     <div class="table-container">
       <table>
-        <tr><th>Word you see</th><th>In the house</th><th>What it means</th></tr>
-        <tr><td><strong>LISTENING</strong></td><td>An open door, waiting for visitors</td><td>A program is ready to accept a connection</td></tr>
-        <tr><td><strong>ESTABLISHED</strong></td><td>A conversation happening through a door right now</td><td>Your computer is actively talking to another device</td></tr>
-        <tr><td><strong>TIME_WAIT</strong></td><td>A conversation just ended; the door is closing slowly</td><td>The connection is finished and Windows is tidying up</td></tr>
-        <tr><td><strong>CLOSE_WAIT</strong></td><td>The visitor left, but you're still holding the door</td><td>The other side ended; this computer hasn't fully let go yet</td></tr>
+        <tr><th>Word you see</th><th>In the house</th><th>What it means</th><th>What it means for you</th></tr>
+        <tr><td><strong>LISTENING</strong></td><td>An open door, waiting for visitors</td><td>A program is ready to accept a connection</td><td>Worth a second look if it's a <strong>door on every side</strong> (0.0.0.0). Inside doors (127.0.0.1) are usually fine.</td></tr>
+        <tr><td><strong>ESTABLISHED</strong></td><td>A conversation happening through a door right now</td><td>Your computer is actively talking to another device</td><td>Low risk &mdash; a good question: <em>did I start this?</em> Your browser, email, and updates all look like this.</td></tr>
+        <tr><td><strong>TIME_WAIT</strong></td><td>A conversation just ended; the door is closing slowly</td><td>The connection is finished and Windows is tidying up</td><td>Ignore. Windows cleans these up on its own.</td></tr>
+        <tr><td><strong>CLOSE_WAIT</strong></td><td>The visitor left, but you're still holding the door</td><td>The other side ended; this computer hasn't fully let go yet</td><td>Mostly harmless. If the same door shows many of these for days, it's worth a closer look &mdash; but nothing to change now.</td></tr>
       </table>
     </div>
     <h3>Cleaner view: open doors only</h3>
