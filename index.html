@@ -1,466 +1,123 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Think in Asset Protection</title>
-    <style>
-        :root {
-            --bg-color: #f4f4f9;
-            --text-color: #333;
-            --accent-blue: #3498db;
-            --accent-yellow: #f1c40f;
-            --accent-red: #e74c3c;
-            --accent-purple: #9b59b6;
-            --accent-green: #27ae60;
-            --code-bg: #282c34;
-            --code-text: #abb2bf;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
-            color: var(--text-color);
-            margin: 0;
-            padding: 20px;
-            display: flex;
-            justify-content: center;
-            min-height: 100vh;
-        }
-
-        .container {
-            max-width: 1200px;
-            width: 100%;
-            background: white;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-            border-radius: 15px;
-            padding: 40px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        /* Decorative Background Blobs */
-        .blob {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(40px);
-            opacity: 0.3;
-            z-index: 0;
-        }
-        .blob-1 { top: -50px; left: -50px; width: 200px; height: 200px; background: #ff9a9e; }
-        .blob-2 { top: 100px; right: -50px; width: 250px; height: 250px; background: #a18cd1; }
-        .blob-3 { bottom: -50px; left: 50%; width: 300px; height: 200px; background: #fad0c4; }
-
-        .content {
-            position: relative;
-            z-index: 1;
-            display: grid;
-            grid-template-columns: 1fr 2fr 1fr;
-            gap: 30px;
-        }
-
-        /* Header */
-        .header {
-            grid-column: 1 / -1;
-            text-align: center;
-            margin-bottom: 30px;
-        }
-
-        .header h1 {
-            font-family: 'Courier New', Courier, monospace;
-            font-size: 3.5em;
-            margin: 0;
-            text-transform: uppercase;
-            letter-spacing: -2px;
-            background: linear-gradient(45deg, #27ae60, #2980b9);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .header h2 {
-            font-size: 1.2em;
-            color: #666;
-            margin-top: 10px;
-            font-weight: 400;
-        }
-
-        .key-insight {
-            font-style: italic;
-            background: #d4edda;
-            padding: 10px 20px;
-            border-radius: 8px;
-            display: inline-block;
-            margin-top: 15px;
-            border: 1px dashed #28a745;
-        }
-
-        /* Columns */
-        .column {
-            background: rgba(255, 255, 255, 0.8);
-            padding: 20px;
-            border-radius: 10px;
-            border: 1px solid #eee;
-        }
-
-        /* Pseudocode Section */
-        .pseudocode {
-            background: var(--code-bg);
-            color: var(--code-text);
-            padding: 15px;
-            border-radius: 8px;
-            font-family: 'Courier New', Courier, monospace;
-            font-size: 0.9em;
-            line-height: 1.4;
-        }
-        .pseudocode .keyword { color: #c678dd; }
-        .pseudocode .function { color: #61afef; }
-        .pseudocode .comment { color: #5c6370; font-style: italic; }
-        .pseudocode .string { color: #98c379; }
-
-        /* Data Structures Section */
-        .data-structures {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-        }
-
-        .data-box {
-            background: #f8f9fa;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            padding: 10px;
-            text-align: center;
-        }
-
-        .data-box h4 {
-            margin: 0 0 5px 0;
-            font-size: 0.9em;
-            text-transform: uppercase;
-        }
-
-        .data-box .code {
-            font-family: 'Courier New', monospace;
-            font-size: 0.8em;
-            background: #eee;
-            padding: 2px 5px;
-            border-radius: 3px;
-            display: block;
-            margin-bottom: 5px;
-        }
-
-        .data-box .meaning {
-            font-size: 0.85em;
-            color: #555;
-            margin-bottom: 5px;
-        }
-
-        .data-box .risk {
-            font-size: 0.8em;
-            font-weight: bold;
-        }
-        .risk-high { color: var(--accent-red); }
-        .risk-low { color: var(--accent-blue); }
-
-        /* Flowchart Section */
-        .flowchart {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .flow-node {
-            background: white;
-            border: 2px solid #333;
-            padding: 15px;
-            border-radius: 10px;
-            text-align: center;
-            width: 80%;
-            position: relative;
-            box-shadow: 3px 3px 0px rgba(0,0,0,0.1);
-        }
-
-        .flow-node.start { background: #d4edda; border-color: #28a745; }
-        .flow-node.visualize { background: #d1ecf1; border-color: var(--accent-blue); }
-        .flow-node.analyze { background: #fff3cd; border-color: var(--accent-yellow); }
-        .flow-node.solve { background: #f8d7da; border-color: var(--accent-red); }
-        .flow-node.optimize { background: #e2d5f1; border-color: var(--accent-purple); }
-
-        .flow-node h3 { margin: 0 0 5px 0; font-size: 1.1em; }
-        .flow-node p { margin: 0; font-size: 0.9em; color: #555; }
-
-        .arrow {
-            font-size: 1.5em;
-            color: #999;
-        }
-
-        .decision {
-            background: #fff;
-            border: 2px dashed #333;
-            transform: rotate(0deg);
-        }
-
-        .branch {
-            display: flex;
-            justify-content: space-between;
-            width: 90%;
-            gap: 10px;
-        }
-        
-        .branch-node {
-            background: #f8f9fa;
-            border: 1px solid #ccc;
-            padding: 10px;
-            border-radius: 5px;
-            text-align: center;
-            font-size: 0.9em;
-            flex: 1;
-        }
-
-        /* Checklist Section */
-        .checklist {
-            list-style: none;
-            padding: 0;
-        }
-
-        .checklist li {
-            margin-bottom: 10px;
-            padding-left: 25px;
-            position: relative;
-            font-size: 0.95em;
-        }
-
-        .checklist li::before {
-            content: '☐';
-            position: absolute;
-            left: 0;
-            color: var(--accent-green);
-            font-size: 1.2em;
-        }
-
-        /* Mindset Bubbles */
-        .mindset {
-            grid-column: 1 / -1;
-            display: flex;
-            justify-content: space-between;
-            margin-top: 30px;
-        }
-
-        .bubble {
-            background: white;
-            border: 2px solid #333;
-            padding: 20px;
-            border-radius: 20px;
-            max-width: 45%;
-            position: relative;
-            box-shadow: 5px 5px 0px rgba(0,0,0,0.1);
-        }
-
-        .bubble::after {
-            content: '';
-            position: absolute;
-            bottom: -15px;
-            left: 30px;
-            border-width: 15px 15px 0;
-            border-style: solid;
-            border-color: #333 transparent;
-            display: block;
-            width: 0;
-        }
-        
-        .bubble.sticky-note {
-            background: #fff9c4;
-            border-color: #fbc02d;
-            transform: rotate(-2deg);
-        }
-        .bubble.sticky-note::after {
-            border-color: #fbc02d transparent;
-            left: 30px;
-        }
-
-        @media (max-width: 768px) {
-            .content {
-                grid-template-columns: 1fr;
-            }
-            .mindset {
-                flex-direction: column;
-                gap: 20px;
-            }
-            .bubble {
-                max-width: 100%;
-            }
-            .header h1 {
-                font-size: 2.5em;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Home Security Guide — Windows 11, in Five Parts</title>
+<meta name="description" content="A beginner-friendly, five-part interactive guide to checking and securing the network doors on a Windows 11 computer.">
+<meta property="og:title" content="Your Home Security Guide — Windows 11, in Five Parts">
+<meta property="og:description" content="A beginner-friendly, five-part interactive guide to checking and securing the network doors on a Windows 11 computer.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/guide.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to the guide</a>
+<header class="topbar">
+  <a class="home" href="index.html">Home Security Guide</a>
+  <nav aria-label="Parts of the guide">
+    <ul class="part-dots">
+      <li><a href="part0.html" aria-label="Part 0: The Primer">0</a></li>
+      <li><a href="part1.html" aria-label="Part 1: The Security Walk">1</a></li>
+      <li><a href="part2.html" aria-label="Part 2: Managing the Locks">2</a></li>
+      <li><a href="part3.html" aria-label="Part 3: The Guest Rooms">3</a></li>
+      <li><a href="part4.html" aria-label="Part 4: Sealed Envelopes">4</a></li>
+      <li><a href="part5.html" aria-label="Part 5: The Regular Patrol">5</a></li>
+    </ul>
+  </nav>
+  <button class="keyring-btn" type="button">Key Ring</button>
+</header>
 
-<div class="container">
-    <div class="blob blob-1"></div>
-    <div class="blob blob-2"></div>
-    <div class="blob blob-3"></div>
+<main id="main" class="book-container" data-next-href="part0.html" data-next-label="Begin with the primer">
 
-    <div class="content">
-        <!-- Header -->
-        <div class="header">
-            <h1>Think in Asset Protection</h1>
-            <h2>VISUALIZE · ANALYZE · SOLVE · OPTIMIZE</h2>
-            <div class="key-insight">
-                "Every vulnerability is just an asset left unlabeled.<br><strong>Context is the KEY.</strong>"
-            </div>
-        </div>
-
-        <!-- Left Column: Pseudocode & Checklist -->
-        <div class="column">
-            <h3 style="text-align: center; margin-top: 0;">The Algorithm</h3>
-            <div class="pseudocode">
-<span class="keyword">def</span> <span class="function">protect_assets</span>(computer):
-    <span class="function">visualize</span>(computer)          <span class="comment"># Step 1: The Walk</span>
-    <span class="function">analyze</span>(open_ports)          <span class="comment"># Step 2: The Decoder</span>
-    <span class="keyword">if</span> <span class="function">is_unknown</span>(port):
-        <span class="function">explore</span>(port_name)       <span class="comment"># Step 5: Look it up</span>
-    <span class="keyword">else</span>:
-        <span class="function">solve</span>(port)              <span class="comment"># Step 2-4: Lock it</span>
-    <span class="function">optimize</span>()                   <span class="comment"># Step 5: The Patrol</span>
-    <span class="keyword">return</span> <span class="string">asset_safety</span>
-            </div>
-
-            <h3 style="margin-top: 30px;">Asset Protection Checklist</h3>
-            <ul class="checklist">
-                <li><strong>Visualize:</strong> Run the digital walk.</li>
-                <li><strong>Analyze:</strong> Identify the "Doors."</li>
-                <li><strong>Name It:</strong> Who owns this PID?</li>
-                <li><strong>Justify It:</strong> Does it need to be open?</li>
-                <li><strong>Secure It:</strong> Apply the lock (Firewall).</li>
-                <li><strong>Optimize:</strong> Schedule the patrol.</li>
-            </ul>
-        </div>
-
-        <!-- Center Column: Flowchart -->
-        <div class="column">
-            <div class="flowchart">
-                <div class="flow-node start">
-                    <h3>[ START ]</h3>
-                </div>
-                <div class="arrow">↓</div>
-                
-                <div class="flow-node visualize">
-                    <h3>VISUALIZE</h3>
-                    <p>"The Digital Home"</p>
-                    <p><small>netstat -ano</small></p>
-                </div>
-                <div class="arrow">↓</div>
-
-                <div class="flow-node analyze">
-                    <h3>ANALYZE</h3>
-                    <p>"The Decoder Ring"</p>
-                    <p><small>Who can try the lock?</small></p>
-                </div>
-                <div class="arrow">↓</div>
-
-                <div class="flow-node decision">
-                    <h3>PATTERN?</h3>
-                    <p>Worth Noticing?</p>
-                </div>
-                
-                <div class="branch">
-                    <div class="branch-node">
-                        <strong>YES</strong><br>
-                        Justify & Solve<br>
-                        <small>(Part 2)</small>
-                    </div>
-                    <div class="branch-node">
-                        <strong>NO (Unknown)</strong><br>
-                        Explore<br>
-                        <small>(Look it up)</small>
-                    </div>
-                </div>
-                <div class="arrow">↓</div>
-
-                <div class="flow-node solve">
-                    <h3>SOLVE</h3>
-                    <p>"Managing Locks"</p>
-                    <p><small>Firewall Rules</small></p>
-                </div>
-                <div class="arrow">↓</div>
-
-                <div class="flow-node optimize">
-                    <h3>OPTIMIZE</h3>
-                    <p>"The Patrol"</p>
-                    <p><small>Monthly Checks</small></p>
-                </div>
-                <div class="arrow">↓</div>
-
-                <div class="flow-node start">
-                    <h3>[ END ]</h3>
-                </div>
-            </div>
-        </div>
-
-        <!-- Right Column: Data Structures -->
-        <div class="column">
-            <h3 style="text-align: center; margin-top: 0;">Data Structures</h3>
-            <div class="data-structures">
-                <div class="data-box">
-                    <h4>LISTENING</h4>
-                    <span class="code">0.0.0.0:445</span>
-                    <p class="meaning">Door waiting.</p>
-                    <p class="risk risk-high">High Risk</p>
-                </div>
-                <div class="data-box">
-                    <h4>ESTABLISHED</h4>
-                    <span class="code">192.168.1.5:5354</span>
-                    <p class="meaning">Conversation.</p>
-                    <p class="risk risk-low">Low Risk</p>
-                </div>
-                <div class="data-box">
-                    <h4>TIME_WAIT</h4>
-                    <span class="code">0.0.0.0:80</span>
-                    <p class="meaning">Closing slowly.</p>
-                    <p class="risk">Ignore</p>
-                </div>
-                <div class="data-box">
-                    <h4>CLOSE_WAIT</h4>
-                    <span class="code">127.0.0.1:135</span>
-                    <p class="meaning">Stuck open.</p>
-                    <p class="risk risk-high">Reset</p>
-                </div>
-            </div>
-            
-            <!-- INLINE SVG HOUSE ICON (No external dependencies) -->
-            <div style="margin-top: 30px; text-align: center;">
-                <svg width="150" height="100" viewBox="0 0 150 100" xmlns="http://www.w3.org/2000/svg" style="opacity: 0.5;">
-                    <!-- House Body -->
-                    <rect x="25" y="40" width="100" height="60" fill="#666" stroke="#333" stroke-width="2"/>
-                    <!-- Roof -->
-                    <path d="M20 40 L75 10 L130 40 Z" fill="#666" stroke="#333" stroke-width="2"/>
-                    <!-- Door -->
-                    <rect x="65" y="70" width="20" height="30" fill="#999" stroke="#333" stroke-width="1"/>
-                    <!-- Window -->
-                    <rect x="35" y="55" width="20" height="20" fill="#999" stroke="#333" stroke-width="1"/>
-                    <!-- Chimney -->
-                    <rect x="100" y="15" width="15" height="25" fill="#666" stroke="#333" stroke-width="1"/>
-                </svg>
-                <p style="font-size: 0.8em; color: #666;">Visualize</p>
-            </div>
-        </div>
-
-        <!-- Mindset Bubbles -->
-        <div class="mindset">
-            <div class="bubble">
-                <h3>The Philosophy</h3>
-                <p>"It’s not about closing every door.<br>It’s about knowing who’s on the porch, and having a good lock."</p>
-            </div>
-            <div class="bubble sticky-note">
-                <h3>Sticky Note</h3>
-                <p><strong>SECURITY IS A HABIT.</strong><br>
-                A LOCKED DOOR IS ONLY AS GOOD AS THE LOCK YOU PUT ON IT.</p>
-            </div>
-        </div>
+  <section class="book-page" aria-label="Welcome">
+    <div class="cover-page">
+      <p class="cover-kicker">A beginner's guide for Windows 11</p>
+      <div class="cover-decorator" aria-hidden="true">🏠 🔒</div>
+      <h1 class="cover-title">Your Home Security Guide</h1>
+      <p class="cover-subtitle">Five short walks through your digital home</p>
+      <div class="decorative-line"></div>
+      <p>Think of your computer as your home. Programs open <strong>doors</strong> so other devices can reach them. Some doors you need. Some you don't.</p>
+      <p>Over five parts, you will look around, lock the risky doors, check any guest rooms, seal the conversations that still come through, and set up a regular patrol.</p>
+      <p class="cover-subtitle" style="margin-top:4px">The whole method in four words: <strong>Patrol. See. Lock. Seal.</strong></p>
+      <br>
+      <button class="btn" type="button" data-action="next">See the five parts →</button>
+      <p class="disclaimer-note">Your Home Security Guide is experimental. If you apply any step, you do so at your own risk &mdash; please read the <a href="disclaimer.html">Disclaimer</a> first.</p>
+      <p class="fine-print cover-logbook">Keep what you learn: every part ends with a <strong>My progress</strong> checklist and notes box you can fill in, and the free <a href="assets/Home-Security-Logbook.xlsx" download>logbook spreadsheet</a> records every door, lock, and hallway you find.</p>
+      <p class="fine-print cover-logbook">Prefer one picture? View the free <a href="assets/Think-in-Home-Security-Poster.jpg" target="_blank" rel="noopener">Think in Home Security poster</a> in its own tab — the whole guide, drawn on one page. You can still save it from there with a right-click or the browser download button.</p>
+      <p class="reviewed">Steps last checked against official documentation: November 2026</p>
+      <p class="fine-print">&copy; 2026 Ursula Leverette &middot; Shared under the <a href="LICENSE">Creative Commons Attribution 4.0 license</a> &mdash; free to keep, share, and adapt with credit.</p>
     </div>
-</div>
+  </section>
 
+  <section class="book-page" aria-label="The five parts">
+    <h1>The Five Parts</h1>
+    <p class="lead">Take them in order. Each part builds on the one before it.</p>
+    <div class="note"><strong>New to all of this?</strong> Start with the free <a href="part0.html">Part 0 primer</a> &mdash; five minutes explaining the three words (program, door, PID) every part uses, with nothing to run.</div>
+    <ol class="part-list" style="margin-left:0">
+      <li><a class="part-card" href="part1.html"><span class="num">1</span><span><span class="t">The Security Walk</span><span class="s">Look only. Find which doors are open, who opened them, and who can try the lock and enter.</span></span></a></li>
+      <li><a class="part-card" href="part2.html"><span class="num">2</span><span><span class="t">Managing the Locks</span><span class="s">Choose your house type, then lock the risky doors with Windows Defender Firewall.</span></span></a></li>
+      <li><a class="part-card" href="part3.html"><span class="num">3</span><span><span class="t">The Guest Rooms</span><span class="s">For virtual machines: lock each guest room and remove hallways (port forwarding) you no longer use.</span></span></a></li>
+      <li><a class="part-card" href="part4.html"><span class="num">4</span><span><span class="t">Sealed Envelopes</span><span class="s">Make sure the doors you keep open use encryption (TLS), and check Remote Desktop and file sharing.</span></span></a></li>
+      <li><a class="part-card" href="part5.html"><span class="num">5</span><span><span class="t">The Regular Patrol</span><span class="s">A read-only logbook script, a schedule, safe temporary test doors, and a repeatable checklist.</span></span></a></li>
+    </ol>
+  </section>
+
+  <section class="book-page" aria-label="Before you start">
+    <h1>Before You Start</h1>
+    <h2>What you need</h2>
+    <ul>
+      <li>A Windows 11 computer that you own or are allowed to change</li>
+      <li>About 15–30 minutes per part</li>
+      <li>An administrator account for Parts 2–5 (Windows will ask for permission)</li>
+      <li>Optional: the free <a href="assets/Home-Security-Logbook.xlsx" download>logbook spreadsheet</a> for keeping notes as you go</li>
+    </ul>
+    <div class="note"><strong>License:</strong> this guide, the <a href="assets/Think-in-Home-Security-Poster.jpg" target="_blank" rel="noopener">poster</a>, and the logbook are &copy; 2026 Ursula Leverette, shared under the <a href="LICENSE">Creative Commons Attribution 4.0 license</a> &mdash; free to keep, share, and adapt with credit.</div>
+    <h2>Your edition of Windows matters</h2>
+    <div class="table-container">
+      <table>
+        <tr><th>Feature in this guide</th><th>Windows 11 Home</th><th>Windows 11 Pro / Enterprise</th></tr>
+        <tr><td>Windows Defender Firewall (Parts 1, 2, 5)</td><td>Yes</td><td>Yes</td></tr>
+        <tr><td>Hyper-V guest rooms (Part 3)</td><td>No</td><td>Yes</td></tr>
+        <tr><td>VirtualBox guest rooms (Part 3)</td><td>Yes (separate download)</td><td>Yes (separate download)</td></tr>
+        <tr><td>Accepting Remote Desktop visitors (Part 4)</td><td>No</td><td>Yes</td></tr>
+      </table>
+    </div>
+    <p>Microsoft confirms that Hyper-V <a href="https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/get-started/install-hyper-v" target="_blank" rel="noopener">can't be installed on Windows 11 Home</a>, and that Remote Desktop hosting needs <a href="https://www.microsoft.com/en-us/microsoft-365/business-insights-ideas/resources/set-up-and-configure-remote-desktop" target="_blank" rel="noopener">a Pro edition of Windows</a>.</p>
+    <p>To see your edition: press <span class="highlight">Windows + R</span>, type <span class="highlight">winver</span>, press <span class="highlight">Enter</span>.</p>
+    <div class="warning"><strong>Use at your own risk:</strong> Your Home Security Guide is experimental. Before you change anything, back up your files and read the <a href="disclaimer.html">Disclaimer</a>.</div>
+    <div class="note"><strong>Three promises that hold in every part:</strong> we look before we change anything, every change can be undone, and each step tells you how to check it worked.</div>
+  </section>
+
+  <section class="book-page" aria-label="The Key Ring">
+    <h1>The Key Ring</h1>
+    <p>The guide looks at your computer from a home security point of view, all the way through. Each term means exactly the same thing in every part. You can open this list any time with the <strong>Key Ring</strong> button at the top of the page.</p>
+    <div id="keyring-inline" class="metaphor"></div>
+  </section>
+
+  <section class="book-page" aria-label="Share and contribute">
+    <h1>Share and Contribute</h1>
+    <p>This guide is an open project. Anyone can read it for free and pass the link along.</p>
+    <div class="metaphor">
+      <span class="tag">From a home security point of view</span>
+      <p>Think of this guide as a <strong>model home</strong> on display. Visitors can walk through it and take home their own copy of the blueprints. They can't move the walls in the model itself. Only the owner does that, after reviewing each suggestion.</p>
+    </div>
+    <h2>Make your own copy</h2>
+    <ul>
+      <li>Your copy is yours to adapt for your family, class, or workplace.</li>
+      <li>Changes in your copy never change this original.</li>
+    </ul>
+    <h2>Suggest an improvement</h2>
+    <ul>
+      <li>Found a step that doesn't match your screen? Tell us which part, which page number (shown at the bottom of every page), and what you saw.</li>
+      <li>Every suggestion is checked against official documentation (Microsoft, Intel, Oracle) before it's added.</li>
+    </ul>
+    <div class="note"><strong>Sharing a specific page:</strong> the address bar updates as you turn pages (for example <span class="highlight">part2.html#page-4</span>), so you can send someone straight to the step you mean.</div>
+  </section>
+
+</main>
+<footer class="site-footer">Your Home Security Guide · Use at your own risk · <a href="disclaimer.html">Disclaimer</a> · &copy; 2026 <a href="LICENSE">Ursula Leverette</a> · CC BY 4.0</footer>
+<script src="assets/site-config.js"></script>
+<script src="assets/guide.js"></script>
 </body>
 </html>
