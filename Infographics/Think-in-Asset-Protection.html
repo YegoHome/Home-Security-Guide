@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Think in Home Security</title>
+    <title>Think in Asset Protection</title>
     <style>
         :root {
             --bg-color: #f4f4f9;
@@ -12,9 +12,9 @@
             --accent-yellow: #f1c40f;
             --accent-red: #e74c3c;
             --accent-purple: #9b59b6;
+            --accent-green: #27ae60;
             --code-bg: #282c34;
             --code-text: #abb2bf;
-            --hand-drawn-border: 2px solid #333;
         }
 
         body {
@@ -72,7 +72,7 @@
             margin: 0;
             text-transform: uppercase;
             letter-spacing: -2px;
-            background: linear-gradient(45deg, #3498db, #e74c3c);
+            background: linear-gradient(45deg, #27ae60, #2980b9);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
@@ -86,12 +86,12 @@
 
         .key-insight {
             font-style: italic;
-            background: #fff3cd;
+            background: #d4edda;
             padding: 10px 20px;
             border-radius: 8px;
             display: inline-block;
             margin-top: 15px;
-            border: 1px dashed #ffc107;
+            border: 1px dashed #28a745;
         }
 
         /* Columns */
@@ -234,7 +234,7 @@
             content: '☐';
             position: absolute;
             left: 0;
-            color: var(--accent-blue);
+            color: var(--accent-green);
             font-size: 1.2em;
         }
 
@@ -278,12 +278,6 @@
             left: 30px;
         }
 
-        .bubble h3 {
-            margin-top: 0;
-            font-size: 1.1em;
-            text-transform: uppercase;
-        }
-
         @media (max-width: 768px) {
             .content {
                 grid-template-columns: 1fr;
@@ -311,10 +305,10 @@
     <div class="content">
         <!-- Header -->
         <div class="header">
-            <h1>Think in Home Security</h1>
+            <h1>Think in Asset Protection</h1>
             <h2>VISUALIZE · ANALYZE · SOLVE · OPTIMIZE</h2>
             <div class="key-insight">
-                "Every vulnerability is just a door left unlabeled.<br><strong>Context is the KEY.</strong>"
+                "Every vulnerability is just an asset left unlabeled.<br><strong>Context is the KEY.</strong>"
             </div>
         </div>
 
@@ -322,7 +316,7 @@
         <div class="column">
             <h3 style="text-align: center; margin-top: 0;">The Algorithm</h3>
             <div class="pseudocode">
-<span class="keyword">def</span> <span class="function">secure_house</span>(computer):
+<span class="keyword">def</span> <span class="function">protect_assets</span>(computer):
     <span class="function">visualize</span>(computer)          <span class="comment"># Step 1: The Walk</span>
     <span class="function">analyze</span>(open_ports)          <span class="comment"># Step 2: The Decoder</span>
     <span class="keyword">if</span> <span class="function">is_unknown</span>(port):
@@ -330,10 +324,10 @@
     <span class="keyword">else</span>:
         <span class="function">solve</span>(port)              <span class="comment"># Step 2-4: Lock it</span>
     <span class="function">optimize</span>()                   <span class="comment"># Step 5: The Patrol</span>
-    <span class="keyword">return</span> <span class="string">peace_of_mind</span>
+    <span class="keyword">return</span> <span class="string">asset_safety</span>
             </div>
 
-            <h3 style="margin-top: 30px;">Security Checklist</h3>
+            <h3 style="margin-top: 30px;">Asset Protection Checklist</h3>
             <ul class="checklist">
                 <li><strong>Visualize:</strong> Run the digital walk.</li>
                 <li><strong>Analyze:</strong> Identify the "Doors."</li>
@@ -435,15 +429,23 @@
                 </div>
             </div>
             
+            <!-- INLINE SVG HOUSE ICON (No external dependencies) -->
             <div style="margin-top: 30px; text-align: center;">
-    <svg width="150" height="100" viewBox="0 0 150 100" xmlns="http://www.w3.org/2000/svg" style="opacity: 0.5;">
-        <path d="M75 10 L10 50 L10 90 L50 90 L50 70 L100 70 L100 90 L140 90 L140 50 Z" fill="#666" stroke="#333" stroke-width="2"/>
-        <rect x="60" y="55" width="30" height="15" fill="#999" stroke="#333" stroke-width="1"/>
-        <polygon points="75,5 85,15 65,15" fill="#666" stroke="#333" stroke-width="1"/>
-    </svg>
-    <p style="font-size: 0.8em; color: #666;">Visualize</p>
-</div>
-
+                <svg width="150" height="100" viewBox="0 0 150 100" xmlns="http://www.w3.org/2000/svg" style="opacity: 0.5;">
+                    <!-- House Body -->
+                    <rect x="25" y="40" width="100" height="60" fill="#666" stroke="#333" stroke-width="2"/>
+                    <!-- Roof -->
+                    <path d="M20 40 L75 10 L130 40 Z" fill="#666" stroke="#333" stroke-width="2"/>
+                    <!-- Door -->
+                    <rect x="65" y="70" width="20" height="30" fill="#999" stroke="#333" stroke-width="1"/>
+                    <!-- Window -->
+                    <rect x="35" y="55" width="20" height="20" fill="#999" stroke="#333" stroke-width="1"/>
+                    <!-- Chimney -->
+                    <rect x="100" y="15" width="15" height="25" fill="#666" stroke="#333" stroke-width="1"/>
+                </svg>
+                <p style="font-size: 0.8em; color: #666;">Visualize</p>
+            </div>
+        </div>
 
         <!-- Mindset Bubbles -->
         <div class="mindset">
